@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वडा नं. १२ — Admin Control | Dev Raj Bhatt</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;margin:0;background:#f3f7f2;color:#14301d}
+header{background:#0d3a1e;color:#fff;padding:22px 18px}header h1{margin:0;font-size:1.5rem}header p{margin:6px 0 0;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #d8e4d5;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+a.btn,button.btn{display:block;width:100%;text-align:center;background:#177245;color:#fff;border:0;border-radius:12px;padding:15px;font-size:1.05rem;font-weight:700;text-decoration:none;margin:8px 0;cursor:pointer}
+a.btn.alt{background:#fff;color:#177245;border:2px solid #177245}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea{width:100%;padding:13px;border:1.5px solid #b9cdb4;border-radius:10px;font-size:1rem;font-family:inherit}
+small{color:#4a6350;line-height:1.6}
+#msg{white-space:pre-wrap;background:#eef6ec;border-radius:10px;padding:12px;display:none;margin-top:12px}
+.warn{background:#fff8e6;border-color:#ecd28a}
+</style>
+</head>
+<body>
+<header>
+<h1>🛠️ Admin Control — वडा नं. १२ वेबसाइट</h1>
+<p>Dev Raj Bhatt · शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी</p>
+</header>
+<main>
+
+<div class="card">
+<h2>🌐 वेबसाइट</h2>
+<a class="btn" href="https://devbhatt556-dev.github.io/Ward-12/" target="_blank" rel="noopener">मेरो वेबसाइट खोल्नुहोस्</a>
+<a class="btn alt" href="https://github.com/devbhatt556-dev/Ward-12" target="_blank" rel="noopener">GitHub — वेबसाइटका फाइलहरू</a>
+<a class="btn alt" href="https://github.com/devbhatt556-dev/Ward-12/commits/main" target="_blank" rel="noopener">परिवर्तनको History हेर्नुहोस्</a>
+<a class="btn alt" href="https://github.com/devbhatt556-dev/Ward-12/settings/pages" target="_blank" rel="noopener">GitHub Pages सेटिङ</a>
+</div>
+
+<div class="card warn">
+<h2>🔑 पहिले: Admin चाबी (Token) राख्नुहोस्</h2>
+<small>तलको फारामबाट सिधै वेबसाइट बदल्न GitHub को चाबी चाहिन्छ। यो चाबी तपाईंको फोन/कम्प्युटरमा मात्र रहन्छ, कसैलाई पठाइँदैन।<br>
+१) तलको बटनबाट GitHub खोल्नुहोस्, <b>Generate new token</b> थिच्नुहोस्।<br>
+२) Repository मा <b>Ward-12</b> मात्र छान्नुहोस्, Permission मा <b>Contents: Read and write</b> दिनुहोस्।<br>
+३) बनेको चाबी कपी गरेर तल राख्नुहोस्।</small>
+<a class="btn alt" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub चाबी बनाउनुहोस्</a>
+<label>Admin चाबी (Token)</label>
+<input id="token" type="password" placeholder="github_pat_...">
+<button class="btn" onclick="saveToken()">चाबी सेभ गर्नुहोस्</button>
+</div>
+
+<div class="card">
+<h2>📢 नयाँ सूचना थप्नुहोस्</h2>
+<label>सूचनाको शीर्षक</label><input id="nTitle" placeholder="जस्तै: मल वितरण सम्बन्धी सूचना">
+<label>मिति</label><input id="nDate" placeholder="जस्तै: २४ मंसिर २०८३">
+<label>पूरा विवरण</label><textarea id="nBody" rows="5" placeholder="सूचनाको पूरा कुरा यहाँ लेख्नुहोस्"></textarea>
+<button class="btn" onclick="addNotice()">वेबसाइटमा सूचना हाल्नुहोस्</button>
+<small>थिचेपछि सूचना वेबसाइटको सूचना पाटीमा सबैभन्दा माथि देखिन्छ (केही मिनेट लाग्न सक्छ)।</small>
+</div>
+
+<div class="card">
+<h2>👤 मेरो विवरण बदल्नुहोस्</h2>
+<label>मोबाइल नम्बर</label><input id="mPhone" value="9848998564">
+<label>इमेल</label><input id="mEmail" value="devbhatt556@gmail.com">
+<label>Facebook लिङ्क</label><input id="mFb" value="https://www.facebook.com/dev.bhatt.545402">
+<button class="btn" onclick="updateMaintainer()">विवरण अपडेट गर्नुहोस्</button>
+</div>
+
+<div class="card">
+<h2>🤖 Muse बाट काम गराउनुहोस्</h2>
+<small>ठूलो परिवर्तन (नयाँ डिजाइन, फोटो, समाचार, बजेट आदि) का लागि Muse लाई यहीँ भन्नुहोस् — "वेबसाइटमा यो थप्नुहोस्" भने पुग्छ। दैनिक कामहरू (RCM समाचार, ताजा खबर, निवेदन ढाँचा, सामग्री) आफैं चलिरहेका छन्।</small>
+<a class="btn alt" href="https://muse.ai/" target="_blank" rel="noopener">Muse खोल्नुहोस्</a>
+</div>
+
+<div id="msg"></div>
+</main>
+<script>
+var REPO="devbhatt556-dev/Ward-12";
+function show(t){var m=document.getElementById('msg');m.style.display='block';m.textContent=t;window.scrollTo(0,document.body.scrollHeight);}
+function saveToken(){var t=document.getElementById('token').value.trim();if(!t){show('पहिले चाबी राख्नुहोस्।');return;}localStorage.setItem('ward12_token',t);show('✅ चाबी सेभ भयो। अब तलका फाराम प्रयोग गर्न सक्नुहुन्छ।');}
+document.getElementById('token').value=localStorage.getItem('ward12_token')||'';
+function token(){return (document.getElementById('token').value||'').trim();}
+async function getIndex(){
+  var r=await fetch('https://api.github.com/repos/'+REPO+'/contents/index.html',{headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'}});
+  if(!r.ok) throw new Error('GitHub ले मानेन ('+r.status+')। चाबी ठीक छ कि जाँच्नुहोस्।');
+  var j=await r.json();
+  var bytes=Uint8Array.from(atob(j.content.replace(/\n/g,'')),function(c){return c.charCodeAt(0);});
+  return {sha:j.sha,text:new TextDecoder().decode(bytes)};
+}
+async function putIndex(text,sha,message){
+  if(text.indexOf('हाम्रा समस्या')<0||text.indexOf('राष्ट्रिय खोप')<0) throw new Error('सुरक्षा जाँच असफल — परिवर्तन रोकियो, वेबसाइट जस्ताको त्यस्तै छ।');
+  var bytes=new TextEncoder().encode(text),bin='';
+  for(var i=0;i<bytes.length;i+=8192){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));}
+  var r=await fetch('https://api.github.com/repos/'+REPO+'/contents/index.html',{method:'PUT',
+    headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'},
+    body:JSON.stringify({message:message,content:btoa(bin),sha:sha,branch:'main'})});
+  if(!r.ok) throw new Error('Publish भएन ('+r.status+')। फेरि प्रयास गर्नुहोस्।');
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ');}
+async function addNotice(){
+  try{
+    if(!token()){show('पहिले माथि Admin चाबी राखेर सेभ गर्नुहोस्।');return;}
+    var t=document.getElementById('nTitle').value.trim(),d=document.getElementById('nDate').value.trim(),b=document.getElementById('nBody').value.trim();
+    if(!t||!b){show('शीर्षक र विवरण लेख्नुहोस्।');return;}
+    show('⏳ वेबसाइटमा हाल्दै छु…');
+    var f=await getIndex();
+    var entry=' {t:"'+esc(t)+'",d:"'+esc(d)+'",m:"वडा नं. १२",b:"'+esc(b)+'"},\n';
+    if(f.text.indexOf('var NOTICES=[\n')<0) throw new Error('सूचना पाटी भेटिएन — परिवर्तन रोकियो।');
+    await putIndex(f.text.replace('var NOTICES=[\n','var NOTICES=[\n'+entry),f.sha,'Add notice: '+t);
+    show('✅ सूचना वेबसाइटमा हालियो! केही मिनेटमा सूचना पाटीमा देखिन्छ।');
+  }catch(e){show('❌ '+e.message);}
+}
+async function updateMaintainer(){
+  try{
+    if(!token()){show('पहिले माथि Admin चाबी राखेर सेभ गर्नुहोस्।');return;}
+    show('⏳ अपडेट गर्दै छु…');
+    var f=await getIndex(),s=f.text;
+    var phone=document.getElementById('mPhone').value.trim(),email=document.getElementById('mEmail').value.trim(),fb=document.getElementById('mFb').value.trim();
+    s=s.split('9848998564').join(phone)
+       .replace(/mailto:[^"]+/g,'mailto:'+email).replace(/>devbhatt556@gmail\.com</g,'>'+email+'<')
+       .replace(/https:\/\/www\.facebook\.com\/dev\.bhatt\.545402/g,fb);
+    await putIndex(s,f.sha,'Update maintainer contact details');
+    show('✅ विवरण अपडेट भयो! केही मिनेटमा वेबसाइटमा देखिन्छ।');
+  }catch(e){show('❌ '+e.message);}
+}
+</script>
+</body>
+</html>
