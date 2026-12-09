@@ -5288,10 +5288,11 @@ function fromNepDigits(s){return String(s).replace(/[०-९]/g,function(ch){ret
   function applyView(name){
     for(var k in VIEW_IDS){var el=$(VIEW_IDS[k]);if(el)el.classList.toggle('hidden',k!==name);}
     var home=(name==='home');
-    ['rcm','headlineTicker','main'].forEach(function(id){var el=$(id);if(el)el.classList.toggle('hidden',!home);});
+    ['rcm','headlineTicker','highlights','main'].forEach(function(id){var el=$(id);if(el)el.classList.toggle('hidden',!home);});
     cur=name;
   }
   function noteOpen(name){
+    var hl=$('highlights');if(hl)hl.classList.add('hidden');
     if(cur===name)return;
     scrollPos[cur]=window.pageYOffset||0;
     depth++;
@@ -5299,6 +5300,7 @@ function fromNepDigits(s){return String(s).replace(/[०-९]/g,function(ch){ret
     try{history.pushState(stateOf(name),'');}catch(e){}
   }
   function noteHome(){
+    var hl=$('highlights');if(hl)hl.classList.remove('hidden');
     if(cur==='home')return;
     cur='home';
     try{history.replaceState(stateOf('home'),'');}catch(e){}
