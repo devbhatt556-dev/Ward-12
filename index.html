@@ -1483,6 +1483,7 @@ footer{text-align:center}
         <p style="font-size:.95rem;margin:0"><b>हरितालिका तीज</b>अघि समुदायले मन्दिर परिसरको <b>सरसफाइ र रङ्गरोगन</b> गरेको थियो (२०८३)।</p>
       </div>
       <p style="font-size:.88rem;color:var(--ink2);margin-top:14px">स्रोत: “हाम्रो शुक्लाफाँटा” पाठ्यपुस्तकको पर्यटन तालिका; श्री डिलाशैनी भगवती सनातन धर्म सेवा समिति / RCM Television; गौरा महोत्सव र शिव मन्दिरसम्बन्धी स्थानीय समाचार विवरण (२०८३)।</p>
+      <div class="btnrow"><button class="btn" type="button" id="linkDharmikLib">🕉️ धार्मिक पुस्तकालय खोल्नुहोस् — गीता, मन्त्र, चालीसा, पुराण, भजन, कथा</button></div>
     </div>
   </details>
 
@@ -3167,7 +3168,7 @@ function closeSamachar(){
   document.getElementById('main').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('tileSamachar').addEventListener('click',function(e){e.preventDefault();openSamachar();});
+var _t_tileSamachar=document.getElementById('tileSamachar'); if(_t_tileSamachar)_t_tileSamachar.addEventListener('click',function(e){e.preventDefault();openSamachar();});
 document.getElementById('backHomeS').addEventListener('click',closeSamachar);
 document.getElementById('backHomeS2').addEventListener('click',closeSamachar);
 
@@ -3569,7 +3570,7 @@ function closePatro(){
   document.getElementById('main').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('tilePatro').addEventListener('click',function(e){e.preventDefault();openPatro();});
+var _t_tilePatro=document.getElementById('tilePatro'); if(_t_tilePatro)_t_tilePatro.addEventListener('click',function(e){e.preventDefault();openPatro();});
 ['bsDate','adDate'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){e.preventDefault();openPatro();});});
 document.getElementById('backHomeP').addEventListener('click',closePatro);
 document.getElementById('backHomeP2').addEventListener('click',closePatro);
@@ -3594,7 +3595,8 @@ function closeDharmik(){
   document.getElementById('main').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('tileDharmik').addEventListener('click',function(e){e.preventDefault();openDharmik();});
+var _t_tileDharmik=document.getElementById('tileDharmik'); if(_t_tileDharmik)_t_tileDharmik.addEventListener('click',function(e){e.preventDefault();openDharmik();});
+var _ldl=document.getElementById('linkDharmikLib'); if(_ldl)_ldl.addEventListener('click',function(){openDharmik();});
 document.getElementById('backHomeD').addEventListener('click',closeDharmik);
 document.getElementById('backHomeD2').addEventListener('click',closeDharmik);
 
@@ -3618,7 +3620,7 @@ function closeSangrah(){
   document.getElementById('main').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('tileBhajanSangrah').addEventListener('click',function(e){e.preventDefault();openSangrah();});
+var _t_tileBhajanSangrah=document.getElementById('tileBhajanSangrah'); if(_t_tileBhajanSangrah)_t_tileBhajanSangrah.addEventListener('click',function(e){e.preventDefault();openSangrah();});
 document.getElementById('backHomeB').addEventListener('click',closeSangrah);
 document.getElementById('backHomeB2').addEventListener('click',closeSangrah);
 
