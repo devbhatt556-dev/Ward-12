@@ -947,17 +947,6 @@ footer{text-align:center}
     <p style="font-size:.88rem;color:var(--ink2);margin-top:14px">यो नागरिक जानकारी पेज हो — यो शुक्लाफाँटा नगरपालिकाको आधिकारिक वेबसाइट होइन। जानकारी सार्वजनिक स्रोतबाट संकलन गरिएको हो। अन्तिम जाँच: २२ मंसिर २०८३।</p>
   </section>
 
-  <!-- ============ परियोजनाहरू ============ -->
-  <section class="block" id="projects">
-    <h2><span aria-hidden="true">🏗️</span> विकास परियोजनाहरू</h2>
-    <p class="sub">वडा १२ सँग जोडिएका प्रमुख विकास कार्यहरू।</p>
-    <div class="grid c3">
-      <div class="card proj"><span class="status st-run">कार्यान्वयनमा</span><h3>कालागौडी–बन्सामिती रिङरोड कालोपत्रे</h3><p>कालागौडीदेखि वडा नं. ६ बन्सामितीसम्मको रिङरोड कालोपत्रे गर्ने कार्य — वडाको यातायात र बजार पहुँच सुधार्ने प्रमुख योजना।</p></div>
-      <div class="card proj"><span class="status st-run">कार्यान्वयनमा</span><h3>स्याली नदी ग्याबियन — मरघटिया</h3><p>मरघटिया क्षेत्रमा स्याली नदीको कटान रोक्न ग्याबियन तटबन्ध निर्माण — बस्ती र खेतबारी संरक्षणका लागि।</p></div>
-      <div class="card proj"><span class="status st-stall">रोकिएको — ध्यानाकर्षण आवश्यक</span><h3>आमघाट लिफ्ट सिँचाइ आयोजना</h3><p>समाचार रिपोर्ट अनुसार रु. ७२ लाखभन्दा बढी लगानीमा ६४ हेक्टर जमिन सिँचाइ गर्ने लक्ष्यसहित बनेको आयोजना लामो समयदेखि अलपत्र छ। किसानहरूको माग: चाँडो सञ्चालनमा ल्याइयोस्।</p><p style="margin-top:8px;font-size:.86rem">स्रोत: समाचार रिपोर्टहरू; अन्तिम जाँच २२ मंसिर २०८३</p></div>
-      <div class="card proj"><span class="status st-run">निर्माण अन्तिम चरणमा (~९०%)</span><h3>वनहरा नदी पक्की पुल (दुवाहा–दमलपट्टी–चित्रपुर)</h3><p>वनहरा नदीमाथि बन्दै गरेको कंक्रिट पुलले दुवाहा, दमलपट्टी र चित्रपुर बस्तीहरू जोड्छ। लागत रु. २५.९६ करोड (रु २५,९६,३६,३४०)। पुरानो झोलुङ्गे पुल बाढीले बगाएपछि सुरु भएको निर्माण, दुई वर्षको ढिलाइपछि गति लिएर कार्तिक २०८३ सम्म करिब ९०% सम्पन्न भएको छ। पुल बनेपछि कालुवापुर हुँदै धनगढी यात्रा करिब १ घण्टा छोटिन्छ।</p><p style="margin-top:8px;font-size:.86rem">स्रोत: गोरखापत्र/RSS, ShareHub Nepal; अन्तिम जाँच २२ मंसिर २०८३</p></div>
-    </div>
-  </section>
 
   <!-- ============ आपतकालीन ============ -->
   <section class="block" id="emergency">
@@ -2083,7 +2072,7 @@ footer{text-align:center}
       </ul>
       <h4 style="margin:16px 0 6px;color:var(--brand2)">आमघाट लिफ्ट सिँचाइ</h4>
       <p style="font-size:.95rem;margin:0">आमघाट लिफ्ट सिँचाइ आयोजनाको विस्तृत विवरण मुख्य पेजको <b>विकास परियोजनाहरू</b> खण्डमा छ।</p>
-      <div class="btnrow"><button class="btn ghost" type="button" id="linkToProjects">🏗️ विकास परियोजनाहरू हेर्नुहोस्</button></div>
+      
       <div class="card" style="margin-top:14px;box-shadow:none">
         <h3 style="margin-top:0">🌊 महाकाली नदी — नेपालको पश्चिमी सिमाना</h3>
         <p style="font-size:.95rem;margin:0">महाकाली नदी नेपालको पश्चिमी सिमाना हो — यो निकुञ्जको पश्चिमी सिमाना पनि हो। कुल लम्बाइ करिब ३५० कि.मि.; करिब २२३ कि.मि. नेपाल–भारत सिमानामा बग्छ। मूल: कालापानी–लिपुलेक क्षेत्र (३,६०० मिटरभन्दा माथि)। ब्रह्मदेवबाट तराईमा झरेपछि यसलाई शारदा नदी भनिन्छ; अन्तमा भारतमा घाघरा नदीमा मिसिन्छ। जलाधार क्षेत्र: १४,८७१ वर्ग कि.मि.।</p>
@@ -3799,7 +3788,7 @@ function closeItihas(){
 document.getElementById('tileItihas').addEventListener('click',function(e){e.preventDefault();openItihas();});
 document.getElementById('backHomeI').addEventListener('click',closeItihas);
 document.getElementById('backHomeI2').addEventListener('click',closeItihas);
-document.getElementById('linkToProjects').addEventListener('click',function(){
+var _lp=document.getElementById('linkToProjects'); if(_lp)_lp.addEventListener('click',function(){
   closeItihas();
   setTimeout(function(){var el=document.getElementById('projects');if(el)el.scrollIntoView({behavior:'smooth'});},60);
 });
