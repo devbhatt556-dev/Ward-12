@@ -162,6 +162,23 @@ details.imp .dbody p{margin:0 0 7px;white-space:pre-wrap;word-break:break-word}
 .svc li{background:var(--soft);border-radius:9px;padding:9px 12px;font-weight:700;color:var(--green);font-size:14px}
 
 /* gallery / files */
+.upload-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;padding:0;list-style:none;font-size:14px;font-weight:700;color:var(--green)}
+.upload-steps li{display:flex;align-items:center;gap:8px}
+.upload-steps .n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--green);color:#fff;font-size:14px}
+.upload-pick{display:block;position:relative;border:2.5px dashed var(--green2);border-radius:14px;background:var(--soft);padding:24px 16px;text-align:center;cursor:pointer;margin-bottom:6px}
+.upload-pick:hover,.upload-pick:focus-within{border-color:var(--green);background:#dcefe2}
+.upload-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.upload-pick .big{display:block;font-size:clamp(19px,4.5vw,23px);font-weight:800;color:var(--green)}
+.upload-pick .small{display:block;margin-top:4px;font-size:13.5px;color:var(--muted);font-weight:600}
+.gal-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:12px 0 4px}
+.gal-preview figure{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;position:relative}
+.gal-preview img{width:100%;height:84px;object-fit:cover;display:block}
+.gal-preview .doc{height:84px;display:grid;place-items:center;font-size:34px;background:var(--soft)}
+.gal-preview figcaption{padding:5px 8px;font-size:11.5px;color:var(--muted);word-break:break-all;line-height:1.45}
+.gal-preview .rm{position:absolute;top:5px;right:5px;width:30px;height:30px;min-height:30px;border:0;border-radius:50%;background:#06281cd9;color:#fff;font-weight:800;cursor:pointer;line-height:1}
+.gal-status{font-size:14px;font-weight:700;color:var(--green);margin:10px 0 0}
+.gal-status.bad{color:var(--red)}
+#galUploadBtn{width:100%;margin-top:14px;padding:14px 18px;font-size:17px;border-radius:11px}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gitem{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .gitem .gopen{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left}
@@ -550,17 +567,34 @@ footer a{color:#ffe5a1;font-weight:700}
 
     <!-- ग्यालरी / फाइल -->
     <section class="view" id="view-gallery">
+      <div class="card citizen-only" id="galleryCitizenNote">
+        <h2>ग्यालरीमा फोटो अपलोड गर्ने तरिका</h2>
+        <p class="sub" style="margin-bottom:10px">अहिले तपाईं <b>नागरिक (हेर्ने मात्र)</b> रूपमा हुनुहुन्छ, त्यसैले अपलोड बटन देखिँदैन। फोटो अपलोड गर्न पहिले कर्मचारी PIN ले लगइन गर्नुहोस् — त्यसपछि ग्यालरीमा ठूलो “ग्यालरीबाट फोटो छान्नुहोस्” बटन देखिन्छ।</p>
+        <button class="btn" type="button" id="galleryLoginBtn">कर्मचारी लगइन गर्नुहोस्</button>
+      </div>
       <div class="card admin-only">
-        <h2>फोटो सङ्ग्रह तथा फाइल</h2>
-        <p class="sub">वडाका फोटो र कागजात अपलोड गरेर सुरक्षित राख्ने ठाउँ (५ MB सम्म)। फोटो/फाइल यही मोबाइल/ब्राउजरमा रहन्छ; ठूलो फोटो आफैँ सानो बनाएर राखिन्छ।</p>
+        <h2>ग्यालरीमा फोटो अपलोड गर्नुहोस्</h2>
+        <ol class="upload-steps">
+          <li><span class="n">१</span> तलको बक्स थिचेर ग्यालरीबाट फोटो छान्नुहोस्</li>
+          <li><span class="n">२</span> चाहेमा कैफियत लेख्नुहोस्</li>
+          <li><span class="n">३</span> “अपलोड गर्नुहोस्” बटन थिच्नुहोस्</li>
+        </ol>
         <form id="galleryForm" novalidate>
-          <div class="formgrid">
-            <div class="field"><label for="galFile">फोटो / फाइल छान्नुहोस् *</label><input id="galFile" type="file"><p class="err" data-err="galFile">पहिले फोटो वा फाइल छान्नुहोस्।</p></div>
+          <label class="upload-pick" for="galFile">
+            <input id="galFile" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" multiple aria-label="ग्यालरीबाट फोटो छान्नुहोस्">
+            <span class="big">📷 ग्यालरीबाट फोटो छान्नुहोस्</span>
+            <span class="small">एकैचोटि धेरै फोटो पनि छान्न सकिन्छ · ठूलो फोटो आफैँ सानो बनाएर राखिन्छ · PDF/कागजात पनि हुन्छ (५ MB सम्म)</span>
+          </label>
+          <p class="err" data-err="galFile">पहिले माथिको बक्स थिचेर फोटो वा फाइल छान्नुहोस्।</p>
+          <div class="gal-preview" id="galPreview" hidden></div>
+          <p class="gal-status" id="galStatus" aria-live="polite"></p>
+          <div class="formgrid" style="margin-top:12px">
             <div class="field"><label for="galCat">प्रकार</label>
               <select id="galCat"><option>फोटो</option><option>सूचना</option><option>प्रतिवेदन</option><option>पत्र</option><option>योजना</option><option>अन्य</option></select></div>
-            <div class="field full"><label for="galCaption">कैफियत</label><input id="galCaption" placeholder="जस्तै: वडा कार्यालय भवनको फोटो"></div>
+            <div class="field"><label for="galCaption">कैफियत (फोटोको नाम)</label><input id="galCaption" placeholder="जस्तै: वडा कार्यालय भवनको फोटो"></div>
           </div>
-          <button class="btn" type="submit" style="margin-top:13px">अपलोड गर्नुहोस्</button>
+          <button class="btn" type="submit" id="galUploadBtn" disabled>पहिले फोटो छान्नुहोस्</button>
+          <p class="sub" style="margin:10px 0 0">अपलोड भएको फोटो यही मोबाइल/ब्राउजरमा रहन्छ। अर्को मोबाइलमा पनि चाहियो भने ब्याकअप खण्डबाट ब्याकअप लिएर त्यहाँ फर्काउनुहोस्।</p>
         </form>
       </div>
       <div class="card">
@@ -1009,6 +1043,7 @@ function isAdmin(){ return role==="admin"; }
 function applyRole(){
   document.querySelectorAll(".admin-only").forEach(function(el){ el.style.display=isAdmin()?"":"none"; });
   document.querySelectorAll(".admin-only-inline").forEach(function(el){ el.style.display=isAdmin()?"":"none"; });
+  document.querySelectorAll(".citizen-only").forEach(function(el){ el.style.display=isAdmin()?"none":""; });
   $("navAdmin").style.display=isAdmin()?"":"none";
   $("navBackup").style.display=isAdmin()?"":"none";
   var pill=$("rolePill");
@@ -1372,7 +1407,7 @@ function renderGallery(){
       +'</div></div>';
   }).join("");
   $("galleryEmpty").hidden=photos.length>0;
-  $("galleryEmpty").textContent=q?"खोजीसँग मिल्ने फोटो भेटिएन।":"अहिलेसम्म फोटो अपलोड भएको छैन।";
+  $("galleryEmpty").textContent=q?"खोजीसँग मिल्ने फोटो भेटिएन।":(isAdmin()?"अहिलेसम्म फोटो अपलोड भएको छैन। माथिको “ग्यालरीबाट फोटो छान्नुहोस्” बक्स थिचेर पहिलो फोटो अपलोड गर्नुहोस्।":"अहिलेसम्म फोटो अपलोड भएको छैन।");
   $("otherFilesCard").hidden=!others.length;
   $("otherFilesTitle").textContent="अन्य फाइल ("+toNp(others.length)+")";
   $("fileList").innerHTML=others.map(function(g){
@@ -1573,38 +1608,148 @@ $("cmpForm").addEventListener("submit",function(e){
 });
 
 /* ---------- ग्यालरी / फाइल ---------- */
-$("galleryForm").addEventListener("submit",function(e){
-  e.preventDefault(); if(!isAdmin()) return;
-  var file=$("galFile").files[0];
-  if(!setErr("galFile",!file)){ toast("पहिले फोटो वा फाइल छान्नुहोस्।",true); return; }
-  if(file.size>5*1024*1024){ toast("फाइल धेरै ठूलो छ। ५ MB सम्मको फाइल छान्नुहोस्।",true); return; }
-  var category=$("galCat").value, note=$("galCaption").value.trim();
-  var isPhoto=file.type.indexOf("image/")===0;
-  if(isPhoto&&category!=="फोटो") category="फोटो";
+var selectedGalFiles=[], galPreviewUrls=[], galUploading=false;
+function isPhotoFile(file){
+  if(file.type&&file.type.indexOf("image/")===0) return true;
+  return /\.(jpe?g|png|gif|webp|bmp|heic|heif|avif)$/i.test(file.name||"");
+}
+function fmtFileSize(bytes){
+  if(!bytes) return "";
+  return bytes>=1048576?(Math.round(bytes/104857.6)/10)+" MB":Math.max(1,Math.round(bytes/1024))+" KB";
+}
+function galStatus(msg,bad){
+  var el=$("galStatus"); el.textContent=msg||""; el.className="gal-status"+(bad?" bad":"");
+}
+function renderGalSelection(){
+  galPreviewUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} });
+  galPreviewUrls=[];
+  var box=$("galPreview"), btn=$("galUploadBtn"), n=selectedGalFiles.length;
+  box.hidden=!n;
+  box.innerHTML=selectedGalFiles.map(function(file,i){
+    var thumb;
+    if(isPhotoFile(file)&&!/\.(heic|heif)$/i.test(file.name||"")&&window.URL&&URL.createObjectURL){
+      var u=URL.createObjectURL(file); galPreviewUrls.push(u);
+      thumb='<img src="'+u+'" alt="">';
+    }else{ thumb='<div class="doc" aria-hidden="true">📄</div>'; }
+    return '<figure>'+thumb
+      +'<button type="button" class="rm" data-gal-remove="'+i+'" aria-label="'+esc(file.name)+' हटाउनुहोस्">✕</button>'
+      +'<figcaption>'+esc(file.name)+(fmtFileSize(file.size)?"<br>"+fmtFileSize(file.size):"")+'</figcaption></figure>';
+  }).join("");
+  btn.disabled=!n||galUploading;
+  btn.textContent=n?("⬆️ "+toNp(n)+" फोटो/फाइल अपलोड गर्नुहोस्"):"पहिले फोटो छान्नुहोस्";
+  if(n) galStatus(toNp(n)+" फोटो/फाइल छानियो — अब तलको हरियो “अपलोड गर्नुहोस्” बटन थिच्नुहोस्। थप फोटो चाहियो भने माथिको बक्स फेरि थिच्नुहोस्।");
+}
+$("galFile").addEventListener("change",function(){
+  var picked=Array.prototype.slice.call(this.files||[]);
+  this.value=""; /* उही फोटो फेरि छान्न पनि मिलोस् */
+  picked.forEach(function(file){
+    var dup=selectedGalFiles.some(function(f){ return f.name===file.name&&f.size===file.size&&f.lastModified===file.lastModified; });
+    if(!dup) selectedGalFiles.push(file);
+  });
+  if(picked.length) setErr("galFile",false);
+  renderGalSelection();
+});
+$("galPreview").addEventListener("click",function(e){
+  var rm=e.target.closest("[data-gal-remove]"); if(!rm) return;
+  selectedGalFiles.splice(Number(rm.dataset.galRemove),1);
+  if(!selectedGalFiles.length) galStatus("");
+  renderGalSelection();
+});
+$("galleryLoginBtn").addEventListener("click",function(){ logout(); });
+function processGalFile(file,category,note,done){
+  var isPhoto=isPhotoFile(file);
+  var cat=isPhoto?"फोटो":category;
+  var base=(file.name||"फोटो").replace(/\.[^.]+$/,"");
+  function makeItem(dataUrl,name,mime,size){
+    return {id:uid(),caption:note||base,note:note,name:name,category:cat,mime:mime,
+      size:size,isPhoto:isPhoto,dataUrl:dataUrl,createdAt:todayStr()};
+  }
+  if(!isPhoto&&file.size>5*1024*1024){
+    done("“"+file.name+"” धेरै ठूलो छ ("+fmtFileSize(file.size)+") — कागजात/फाइल ५ MB सम्म मात्र हुन्छ।"); return;
+  }
+  if(isPhoto&&file.size>30*1024*1024){
+    done("“"+file.name+"” धेरै ठूलो छ ("+fmtFileSize(file.size)+") — अर्को फोटो छान्नुहोस्।"); return;
+  }
   var reader=new FileReader();
-  reader.onerror=function(){ toast("फाइल पढ्न सकिएन, फेरि प्रयास गर्नुहोस्।",true); };
+  reader.onerror=function(){ done("“"+file.name+"” पढ्न सकिएन, फेरि प्रयास गर्नुहोस्।"); };
   reader.onload=function(){
-    function store(dataUrl){
-      DB.gallery.unshift({id:uid(),caption:note||file.name.replace(/\.[^.]+$/,""),note:note,
-        name:file.name,category:category,mime:file.type,size:file.size,isPhoto:isPhoto,
-        dataUrl:dataUrl,createdAt:todayStr()});
-      logActivity(isPhoto?"फोटो अपलोड भयो":"फाइल अपलोड भयो",file.name);
-      if(save()){ $("galleryForm").reset(); $("galCat").value="फोटो"; renderAll(); toast(isPhoto?"फोटो अपलोड भयो।":"फाइल अपलोड भयो।"); }
-      else{ DB.gallery.shift(); }
-    }
-    if(!isPhoto){ store(reader.result); return; }
+    if(!isPhoto){ done(null,makeItem(reader.result,file.name,file.type,file.size)); return; }
     var img=new Image();
     img.onload=function(){
-      var max=1200, w=img.width, h=img.height;
-      if(w>max||h>max){ var s=max/Math.max(w,h); w=Math.round(w*s); h=Math.round(h*s); }
-      var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-      cv.getContext("2d").drawImage(img,0,0,w,h);
-      store(cv.toDataURL("image/jpeg",0.82));
+      try{
+        var max=1400, w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        if(!w||!h) throw new Error("bad image");
+        if(w>max||h>max){ var sc=max/Math.max(w,h); w=Math.round(w*sc); h=Math.round(h*sc); }
+        var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+        var ctx=cv.getContext("2d");
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        var dataUrl=cv.toDataURL("image/jpeg",0.82);
+        done(null,makeItem(dataUrl,base+".jpg","image/jpeg",Math.round(dataUrl.length*3/4)));
+      }catch(err){ done("“"+file.name+"” तयार गर्न सकिएन, अर्को फोटो छान्नुहोस्।"); }
     };
-    img.onerror=function(){ toast("यो फोटो पढ्न सकिएन, अर्को फाइल छान्नुहोस्।",true); };
+    img.onerror=function(){
+      if(/\.(heic|heif)$/i.test(file.name||"")||/heic|heif/i.test(file.type||"")){
+        done("“"+file.name+"” HEIC फोटो हो, यस ब्राउजरमा खुलेन। ग्यालरीमा फोटो खोलेर स्क्रिनसट लिनुहोस् वा JPG फोटो छान्नुहोस्।");
+      }else{
+        done("“"+file.name+"” फोटो पढ्न सकिएन, अर्को फोटो छान्नुहोस्।");
+      }
+    };
     img.src=reader.result;
   };
   reader.readAsDataURL(file);
+}
+$("galleryForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!isAdmin()){ toast("फोटो अपलोड गर्न कर्मचारी PIN ले लगइन गर्नुहोस्।",true); return; }
+  if(galUploading) return;
+  if(!selectedGalFiles.length){
+    setErr("galFile",true);
+    galStatus("पहिले माथिको बक्स थिचेर ग्यालरीबाट फोटो छान्नुहोस्।",true);
+    toast("पहिले फोटो वा फाइल छान्नुहोस्।",true);
+    return;
+  }
+  setErr("galFile",false);
+  var files=selectedGalFiles.slice(), category=$("galCat").value, note=$("galCaption").value.trim();
+  var items=[], errors=[], idx=0;
+  galUploading=true;
+  var btn=$("galUploadBtn"); btn.disabled=true;
+  function next(){
+    if(idx>=files.length){ finish(); return; }
+    btn.textContent="अपलोड हुँदै छ… ("+toNp(idx+1)+"/"+toNp(files.length)+")";
+    galStatus("अपलोड हुँदै छ… "+toNp(idx+1)+" / "+toNp(files.length)+" — पर्खनुहोस्।");
+    processGalFile(files[idx],category,(note&&files.length>1)?note+" "+toNp(idx+1):note,function(err,item){
+      if(err) errors.push(err); else if(item) items.push(item);
+      idx++; next();
+    });
+  }
+  function finish(){
+    galUploading=false;
+    if(items.length){
+      var addedIds=items.map(function(g){ return g.id; });
+      DB.gallery=items.concat(DB.gallery);
+      logActivity(items.length===1?(items[0].isPhoto?"फोटो अपलोड भयो":"फाइल अपलोड भयो"):"फोटो/फाइल अपलोड भयो",
+        items.map(function(g){ return g.name; }).join(", "));
+      if(!save()){
+        DB.gallery=DB.gallery.filter(function(g){ return addedIds.indexOf(g.id)===-1; });
+        renderGalSelection();
+        galStatus("सेभ हुन सकेन — ब्राउजरमा ठाउँ पुगेन। पुराना फोटो/फाइल हटाएर फेरि प्रयास गर्नुहोस्।",true);
+        return;
+      }
+      selectedGalFiles=[]; $("galCaption").value=""; $("galCat").value="फोटो";
+      renderAll(); renderGalSelection();
+      var okMsg=toNp(items.length)+" फोटो/फाइल अपलोड भयो — तल फोटो सङ्ग्रहमा देखिन्छ।";
+      galStatus(errors.length?okMsg+" तर: "+errors.join(" "):okMsg,!!errors.length);
+      toast(okMsg,!!errors.length);
+      var grid=$("galleryGrid");
+      if(grid&&items.some(function(g){ return g.isPhoto; })) grid.scrollIntoView({behavior:"smooth",block:"start"});
+    }else{
+      renderGalSelection();
+      galStatus(errors.join(" ")||"अपलोड हुन सकेन, फेरि प्रयास गर्नुहोस्।",true);
+      toast("अपलोड हुन सकेन — माथिको सन्देश हेर्नुहोस्।",true);
+    }
+  }
+  next();
 });
 function deleteFile(id){
   if(!isAdmin()) return;
