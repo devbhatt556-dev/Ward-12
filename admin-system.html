@@ -21,9 +21,12 @@ h1,h2,h3{line-height:1.4}
 
 /* ===== Install banner: first thing on the page ===== */
 .install-banner{background:linear-gradient(120deg,#8a5a00,#c98a12);color:#fff;padding:14px 16px;text-align:center}
-.install-banner .install-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#6b4400;font-size:clamp(19px,5vw,24px);font-weight:800;text-decoration:none;padding:13px 30px;border-radius:14px;box-shadow:0 6px 18px #00000033;min-height:56px}
+.install-banner .install-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#6b4400;font-size:clamp(19px,5vw,24px);font-weight:800;text-decoration:none;padding:13px 30px;border-radius:14px;box-shadow:0 6px 18px #00000033;min-height:56px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .install-banner .install-btn:active{transform:scale(.98)}
+.install-banner .install-btn.downloading{background:#ffe9b8;color:#5c3a00}
 .install-banner p{margin:8px 0 0;font-size:14px;color:#fff3d6;font-weight:600}
+.install-banner .install-status{max-width:640px;margin:12px auto 2px;background:#00000026;border:1.5px solid #ffffff66;border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.7;color:#fff;text-align:left}
+.install-banner .install-status a{color:#ffe9b8;font-weight:800}
 
 /* ===== Header / nav ===== */
 .topline{background:var(--deep);color:#d9eee2;text-align:center;padding:6px 12px;font-size:13px}
@@ -261,8 +264,14 @@ footer a{color:#ffe5a1;font-weight:700}
 
 <!-- १) इन्स्टल ब्यानर — पेज खुल्नेबित्तिकै सबैभन्दा माथि देखिन्छ -->
 <div class="install-banner" id="installBanner">
-  <a class="install-btn" id="installBtn" href="https://github.com/devbhatt556-dev/Ward-12/raw/main/ward12-admin.apk">📱 एप इन्स्टल गर्नुहोस्</a>
+  <a class="install-btn" id="installBtn" href="https://devbhatt556-dev.github.io/Ward-12/ward12-admin.apk" download="ward12-admin.apk" type="application/vnd.android.package-archive">📱 एप इन्स्टल गर्नुहोस्</a>
   <p>Android मोबाइलका लागि · बटन थिचेपछि डाउनलोड हुन्छ, त्यसपछि Install थिच्नुहोस्</p>
+  <div class="install-status" id="installStatus" role="status" hidden>
+    <strong>⬇️ एप डाउनलोड हुँदैछ…</strong><br>
+    १) मोबाइलको माथि वा तल <strong>ward12-admin.apk</strong> डाउनलोड भएको देखिन्छ — त्यसमा थिच्नुहोस्।<br>
+    २) त्यसपछि <strong>Install</strong> थिच्नुहोस्, एप इन्स्टल हुन्छ।<br>
+    डाउनलोड सुरु भएन भने <a href="https://devbhatt556-dev.github.io/Ward-12/ward12-admin.apk" download="ward12-admin.apk">यहाँ थिचेर फेरि डाउनलोड गर्नुहोस्</a>। त्यति गर्दा पनि भएन भने यो पेज <strong>Chrome</strong> ब्राउजरमा खोलेर बटन थिच्नुहोस्: <a href="https://devbhatt556-dev.github.io/Ward-12/admin-system.html">वेबसाइट खोल्नुहोस्</a>
+  </div>
 </div>
 
 <div class="topline">सुदूरपश्चिम प्रदेश • कञ्चनपुर जिल्ला • शुक्लाफाँटा नगरपालिका</div>
@@ -815,6 +824,21 @@ footer a{color:#ffe5a1;font-weight:700}
 if (navigator.userAgent.indexOf("; wv)") !== -1) {
   document.getElementById("installBanner").style.display = "none";
 }
+/* Install बटन: थिच्नेबित्तिकै सक्रिय भएको देखाउने (डाउनलोड रोकिँदैन) */
+(function(){
+  var btn = document.getElementById("installBtn");
+  var status = document.getElementById("installStatus");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    btn.classList.add("downloading");
+    btn.textContent = "⬇️ डाउनलोड हुँदैछ…";
+    if (status) status.hidden = false;
+    setTimeout(function(){
+      btn.classList.remove("downloading");
+      btn.textContent = "📱 एप इन्स्टल गर्नुहोस्";
+    }, 6000);
+  });
+})();
 
 var KEY = "ward12AdminWebsiteV1";
 var role = null; /* "admin" | "citizen" */
