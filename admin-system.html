@@ -205,13 +205,38 @@ footer a{color:#ffe5a1;font-weight:700}
   .emergency,.svc,.api-list{grid-template-columns:1fr}
   .catrow .cn{width:128px}
 }
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tpl-grid button{background:var(--soft);border:1.5px solid var(--line);border-radius:11px;padding:13px 12px;text-align:left;font-weight:800;color:var(--green);cursor:pointer;min-height:54px}
+.tpl-grid button:hover{border-color:var(--green2)}
+.tpl-grid button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.paper{background:#fff;border:1px solid #c9dcd0;border-radius:6px;box-shadow:0 6px 24px #173d2614;padding:clamp(18px,4.5vw,44px);max-width:820px;margin:0 auto;color:#14261e;font-size:16px;line-height:1.9}
+.paper .p-head{text-align:center;border-bottom:2.5px solid var(--green);padding-bottom:10px;margin-bottom:16px}
+.paper .p-head .gov{font-size:14px;font-weight:700;color:#5d7166;margin:0}
+.paper .p-head h3{margin:2px 0;font-size:21px;color:var(--deep)}
+.paper .p-head p{margin:0;font-size:14px}
+.paper .p-date{text-align:right;margin:0 0 10px}
+.paper .p-subject{text-align:center;font-weight:800;text-decoration:underline;margin:16px 0}
+.paper p.para{text-align:justify;text-indent:2.2em;margin:0 0 12px;white-space:pre-wrap;word-break:break-word}
+.paper .p-docs{margin:16px 0}
+.paper .p-docs h4{margin:0 0 4px;font-size:15.5px}
+.paper .p-docs ol{margin:0;padding-left:26px}
+.paper .p-sign{margin-left:auto;width:min(320px,100%);margin-top:26px}
+.paper .p-sign p{margin:0 0 6px}
+.paper .p-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.paper .p-table th,.paper .p-table td{border:1px solid #b9cec0;padding:8px 11px;text-align:left;vertical-align:top;word-break:break-word}
+.paper .p-table th{background:var(--soft);width:34%}
+.paper .p-foot{margin-top:28px;padding-top:10px;border-top:1px solid #c9dcd0;color:#5d7166;font-size:12.5px;text-align:center}
+.paper .blank{color:#8aa294;letter-spacing:1px}
+@media(max-width:760px){.tpl-grid{grid-template-columns:repeat(2,1fr)}.paper{font-size:15px}}
+@page{size:A4;margin:16mm 14mm}
 @media print{
-  body{background:#fff}
-  .install-banner,.topline,header,nav,footer,#toast,.overlay,.no-print{display:none!important}
+  body{background:#fff;padding:0}
+  .install-banner,.topline,header,nav,footer,#toast,.overlay,.no-print,#gate,.searchbar,#searchResults{display:none!important}
   .wrap{padding:0;max-width:none}
   .view{display:none!important}
   #view-print{display:block!important}
-  .card{border:0;box-shadow:none}
+  #view-print .card{border:0;box-shadow:none;padding:0;margin:0}
+  .paper{border:0;box-shadow:none;border-radius:0;padding:0;max-width:none}
 }
 </style>
 </head>
@@ -238,6 +263,7 @@ footer a{color:#ffe5a1;font-weight:700}
   <button data-view="records">अभिलेख</button>
   <button data-view="notices">सूचना</button>
   <button data-view="applications">निवेदन<span class="nav-count" id="navAppCount" hidden></span></button>
+  <button data-view="templates">निवेदन ढाँचा</button>
   <button data-view="complaints">गुनासो<span class="nav-count" id="navCmpCount" hidden></span></button>
   <button data-view="gallery">ग्यालरी</button>
   <button data-view="search">खोजी</button>
@@ -436,14 +462,14 @@ footer a{color:#ffe5a1;font-weight:700}
     <!-- निवेदन -->
     <section class="view" id="view-applications">
       <div class="card">
-        <h2>अनलाइन निवेदन</h2>
+        <div class="row"><h2 style="flex:1;min-width:200px">अनलाइन निवेदन</h2><button class="btn gold small" type="button" data-goto="templates">📝 निवेदन ढाँचा हेर्नुहोस्</button></div>
         <p class="sub">नागरिकले सेवाका लागि निवेदन दिने र कार्यालयले हेर्ने ठाउँ। निवेदन यही मोबाइल/ब्राउजरमा दर्ता हुन्छ, कार्यालयमा स्वतः पठाइँदैन। तत्काल कामका लागि वडा अध्यक्षलाई फोन गर्नुहोस्: <a href="tel:9865721098">9865721098</a></p>
         <form id="appForm" novalidate>
           <div class="formgrid">
             <div class="field"><label for="appName">नाम *</label><input id="appName" placeholder="आफ्नो नाम लेख्नुहोस्"><p class="err" data-err="appName">निवेदकको नाम लेख्नुहोस्।</p></div>
             <div class="field"><label for="appPhone">सम्पर्क नम्बर *</label><input id="appPhone" inputmode="tel" placeholder="मोबाइल नम्बर"><p class="err" data-err="appPhone">सही मोबाइल नम्बर लेख्नुहोस् (९ बाट सुरु हुने १० अङ्क)।</p></div>
             <div class="field"><label for="appType">सेवा *</label>
-              <select id="appType"><option>सिफारिस</option><option>जन्म दर्ता</option><option>मृत्यु दर्ता</option><option>विवाह दर्ता</option><option>बसाइँसराइ दर्ता</option><option>सामाजिक सुरक्षा भत्ता</option><option>नाता प्रमाणित</option><option>घरबाटो सिफारिस</option><option>अन्य सेवा</option></select></div>
+              <select id="appType"><option>नागरिकता सिफारिस</option><option>नागरिकता प्रतिलिपि सिफारिस</option><option>नाता प्रमाणित</option><option>जन्म दर्ता</option><option>मृत्यु दर्ता</option><option>विवाह दर्ता</option><option>बसाइँसराइ दर्ता</option><option>घरबाटो प्रमाणित</option><option>चार किल्ला प्रमाणित</option><option>व्यवसाय दर्ता / सिफारिस</option><option>सामाजिक सुरक्षा भत्ता</option><option>छात्रवृत्ति सिफारिस</option><option>सामान्य निवेदन</option><option>अन्य सेवा</option></select></div>
             <div class="field"><label for="appPlace">टोल / स्थान</label><input id="appPlace" placeholder="टोल वा स्थान"></div>
             <div class="field full"><label for="appBody">विवरण</label><textarea id="appBody" placeholder="केका लागि निवेदन हो, विवरण लेख्नुहोस्"></textarea><p class="err" data-err="appBody">निवेदनको विवरण लेख्नुहोस्।</p></div>
           </div>
@@ -458,6 +484,39 @@ footer a{color:#ffe5a1;font-weight:700}
           <select id="appStatusFilter" aria-label="निवेदन अवस्थाअनुसार छान्नुहोस्"><option value="">सबै अवस्था</option><option>नयाँ</option><option>हेरिएको</option><option>सम्पन्न</option></select>
         </div>
         <div id="appList"></div>
+      </div>
+    </section>
+
+
+    <!-- निवेदन ढाँचा -->
+    <section class="view" id="view-templates">
+      <div class="card">
+        <h2>निवेदन ढाँचाहरू</h2>
+        <p class="sub">नागरिक बडापत्रका १२ सेवाका तयार निवेदन ढाँचा र एउटा सामान्य ढाँचा। पहिले सेवा छान्नुहोस्, त्यसपछि आफ्नो विवरण भर्नुहोस् — तलको निवेदन आफैँ मिल्दै जान्छ। तयार भएपछि प्रिन्ट, डाउनलोड, प्रतिलिपि वा यही प्रणालीमा दर्ता गर्न सकिन्छ। आवश्यक कागजात र दस्तुर कार्यालयमा बुझेर मात्र बुझाउनुहोस्।</p>
+        <div class="tpl-grid" id="tplGrid" role="group" aria-label="निवेदन ढाँचा छान्नुहोस्"></div>
+      </div>
+      <div class="card">
+        <h2 id="tplFormTitle">विवरण भर्नुहोस्</h2>
+        <p class="sub">नाम र मोबाइल नम्बर दर्ताका लागि चाहिन्छ। खाली छोडेको ठाउँमा निवेदनमा थोप्ला (……) देखिन्छ — प्रिन्ट गरेपछि हातले पनि भर्न सकिन्छ।</p>
+        <div class="formgrid">
+          <div class="field"><label for="tplName">निवेदकको नाम *</label><input id="tplName" placeholder="आफ्नो पूरा नाम"><p class="err" data-err="tplName">निवेदकको नाम लेख्नुहोस्।</p></div>
+          <div class="field"><label for="tplPhone">मोबाइल नम्बर *</label><input id="tplPhone" inputmode="tel" placeholder="९ बाट सुरु हुने १० अङ्क"><p class="err" data-err="tplPhone">सही मोबाइल नम्बर लेख्नुहोस् (९ बाट सुरु हुने १० अङ्क)।</p></div>
+          <div class="field"><label for="tplAddress">ठेगाना / टोल</label><input id="tplAddress" placeholder="जस्तै: कालागौडी टोल, वडा नं. १२"></div>
+          <div class="field"><label for="tplCitizenship">नागरिकता नं. (भए)</label><input id="tplCitizenship" placeholder="नागरिकता प्रमाणपत्र नम्बर"></div>
+          <div class="field"><label for="tplDate">मिति (वि.सं.)</label><input id="tplDate" placeholder="जस्तै: २०८३।०९।०१"></div>
+        </div>
+        <div class="formgrid" id="tplSpecificFields" style="margin-top:13px"></div>
+      </div>
+      <div class="card">
+        <h2>तयार निवेदन — पूर्वावलोकन</h2>
+        <p class="sub">माथि विवरण भर्दै जाँदा यो निवेदन आफैँ अद्यावधिक हुन्छ।</p>
+        <div id="tplPreview"></div>
+        <div class="row no-print" style="margin-top:16px">
+          <button class="btn" type="button" id="tplPrintBtn">🖨️ प्रिन्ट गर्नुहोस्</button>
+          <button class="btn ghost" type="button" id="tplDownloadBtn">⬇️ डाउनलोड</button>
+          <button class="btn ghost" type="button" id="tplCopyBtn">📋 प्रतिलिपि (Copy)</button>
+          <button class="btn gold" type="button" id="tplRegisterBtn">✅ दर्ता गर्नुहोस्</button>
+        </div>
       </div>
     </section>
 
@@ -607,10 +666,11 @@ footer a{color:#ffe5a1;font-weight:700}
       </div>
       <div class="card">
         <h2>प्रिन्ट तथा PDF</h2>
-        <p class="sub">बटन थिच्दा वडा विवरण, अभिलेख र सूचनाको प्रतिवेदन बन्छ, पूर्वावलोकन देखिन्छ र फाइल डाउनलोड गर्न सकिन्छ। त्यो फाइल खोलेपछि प्रिन्ट गर्न वा PDF मा सेभ गर्न सकिन्छ।</p>
+        <p class="sub">बटन थिच्दा वडा विवरण, अभिलेख, सूचना, निवेदन र गुनासोको प्रतिवेदनको सफा A4 पूर्वावलोकन खुल्छ — त्यहाँबाट सिधै प्रिन्ट / PDF सेभ वा फाइल डाउनलोड गर्न सकिन्छ। हरेक अभिलेख, सूचना, निवेदन र गुनासोमा पनि छुट्टै “🖨️ प्रिन्ट” बटन छ; निवेदन ढाँचाबाट पनि प्रिन्ट हुन्छ।</p>
         <div class="row">
-          <button class="btn" type="button" id="reportBtn">प्रतिवेदन तयार गर्नुहोस्</button>
+          <button class="btn" type="button" id="reportBtn">🖨️ प्रतिवेदन प्रिन्ट पूर्वावलोकन</button>
           <button class="btn ghost" type="button" id="reportDownloadBtn">⬇️ प्रतिवेदन फाइल सेभ गर्नुहोस्</button>
+          <button class="btn gold" type="button" data-goto="templates">📝 निवेदन ढाँचा</button>
         </div>
       </div>
     </section>
@@ -669,9 +729,11 @@ footer a{color:#ffe5a1;font-weight:700}
     <section class="view" id="view-print">
       <div class="card">
         <div class="row no-print" style="margin-bottom:14px">
-          <button class="btn" type="button" id="doPrintBtn">🖨️ प्रिन्ट / PDF कसरी बनाउने?</button>
-          <button class="btn ghost" type="button" data-goto="backup">ब्याकअपमा फर्कनुहोस्</button>
+          <button class="btn" type="button" id="doPrintBtn">🖨️ प्रिन्ट / PDF सेभ गर्नुहोस्</button>
+          <button class="btn ghost" type="button" id="printDownloadBtn">⬇️ डाउनलोड</button>
+          <button class="btn ghost" type="button" id="printBackBtn">← फर्कनुहोस्</button>
         </div>
+        <p class="sub no-print">प्रिन्ट बटन थिच्दा तलको कागजात मात्र प्रिन्ट हुन्छ। PDF बनाउन प्रिन्ट पर्दामा “PDF मा सेभ / Save as PDF” छान्नुहोस्।</p>
         <div id="reportBody"></div>
       </div>
     </section>
@@ -725,6 +787,9 @@ var role = null; /* "admin" | "citizen" */
 var editingRecord = null, editingNotice = null, openPhotoId = null;
 var confirmCallback = null;
 var healthCheckedAt = null;
+var lastNonPrintView = "dashboard";
+var currentPrint = null; /* {title, html, filename} */
+var currentTemplateId = "nagrikta-sifaris";
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -746,7 +811,7 @@ function toast(msg,bad){
 }
 
 var CATEGORIES = ["जनसांख्यिक","घरधुरी तथा आर्थिक","शिक्षा","स्वास्थ्य","सुरक्षा","कार्यालय तथा संस्था","भौतिक पूर्वाधार तथा यातायात","कृषि तथा सिँचाइ","वन, वातावरण तथा विपद्","कला, संस्कृति तथा पर्यटन","खेलकुद तथा युवा","वडा कार्यालय तथा सुशासन"];
-var SERVICES = ["सिफारिस","जन्म दर्ता","मृत्यु दर्ता","विवाह दर्ता","बसाइँसराइ दर्ता","सामाजिक सुरक्षा भत्ता","नाता प्रमाणित","घरबाटो सिफारिस","अन्य सेवा"];
+var SERVICES = ["नागरिकता सिफारिस","नागरिकता प्रतिलिपि सिफारिस","नाता प्रमाणित","जन्म दर्ता","मृत्यु दर्ता","विवाह दर्ता","बसाइँसराइ दर्ता","घरबाटो प्रमाणित","चार किल्ला प्रमाणित","व्यवसाय दर्ता / सिफारिस","सामाजिक सुरक्षा भत्ता","छात्रवृत्ति सिफारिस"];
 var EMERGENCY = [
   ["प्रहरी","100"],["दमकल","101"],["एम्बुलेन्स","102"],["राष्ट्रिय आपतकालीन","112"],["मौसम / विपद् सूचना","1145"],
   ["वडा अध्यक्ष — नवल सिंह राना","9865721098"],["वडा सचिव","9848738858"],["नगरपालिका कार्यालय","099-540010"],
@@ -1006,6 +1071,7 @@ $("loginCitizenBtn").addEventListener("click",function(){ enterApp("citizen"); }
 /* ---------- दृश्य बदल्ने ---------- */
 function showView(name){
   if((name==="admin"||name==="backup")&&!isAdmin()){ toast("यो खण्ड कर्मचारीका लागि मात्र हो।",true); return; }
+  if(name!=="print") lastNonPrintView=name;
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active",v.id==="view-"+name); });
   document.querySelectorAll("#mainNav button").forEach(function(b){ b.classList.toggle("active",b.dataset.view===name); });
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1073,21 +1139,24 @@ function renderDashboard(){
       +'<span style="flex:1;min-width:0"><span class="t">'+esc(r.title)+'</span><span class="m">'+esc(meta)+'</span></span>'
       +statusBadge(r.status)+'</summary>'
       +'<div class="dbody">'+(r.body?'<p>'+esc(r.body)+'</p>':"")
-      +'<p class="src">स्रोत: '+esc(r.sourceNote||r.source||"")+'</p></div></details>';
+      +'<p class="src">स्रोत: '+esc(r.sourceNote||r.source||"")+'</p>'
+      +'<div class="actions" style="margin-top:8px">'+printBtn("records",r.id)+'</div></div></details>';
   }).join(""):'<div class="empty">वेबसाइटका विवरण अहिलेसम्म हालिएको छैन। प्रशासन खण्डबाट “वेबसाइटबाट विवरण ल्याउनुहोस्” थिच्नुहोस्।</div>';
 
   $("featureHint").textContent="तलका सबै बटन सक्रिय छन् — थिच्दा सिधै त्यही काम खुल्छ। "
     +(isAdmin()?"प्रशासक भूमिकामा सबै चल्छ।":"नागरिक भूमिकामा हेर्ने, निवेदन र गुनासो दिने चल्छ; अभिलेख/सूचना थप्ने, फाइल अपलोड, ब्याकअप र प्रशासन कर्मचारी PIN पछि मात्र खुल्छ।");
   var feats=isAdmin()?[
     ["नयाँ अभिलेख थप्ने","records","recTitle"],["सूचना प्रकाशन","notices","notTitle"],
-    ["अनलाइन निवेदन","applications",""],["गुनासो / सुझाव","complaints",""],
-    ["फोटो / फाइल अपलोड","gallery",""],["खोजी प्रणाली","search","searchPageInput"],
+    ["अनलाइन निवेदन","applications",""],["निवेदन ढाँचा","templates",""],
+    ["गुनासो / सुझाव","complaints",""],["फोटो / फाइल अपलोड","gallery",""],
+    ["खोजी प्रणाली","search","searchPageInput"],
     ["सम्पर्क तथा नक्सा","contact",""],["ब्याकअप / Excel / प्रिन्ट","backup",""],
     ["प्रशासन / PIN / जाँच","admin",""]
   ]:[
     ["वडा अभिलेख हेर्ने","records",""],["सूचना हेर्ने","notices",""],
-    ["अनलाइन निवेदन","applications",""],["गुनासो / सुझाव","complaints",""],
-    ["फोटो सङ्ग्रह हेर्ने","gallery",""],["खोजी प्रणाली","search","searchPageInput"],
+    ["अनलाइन निवेदन","applications",""],["निवेदन ढाँचा","templates",""],
+    ["गुनासो / सुझाव","complaints",""],["फोटो सङ्ग्रह हेर्ने","gallery",""],
+    ["खोजी प्रणाली","search","searchPageInput"],
     ["सम्पर्क तथा नक्सा","contact",""]
   ];
   $("featureGrid").innerHTML=feats.map(function(f){
@@ -1202,11 +1271,17 @@ document.addEventListener("click",function(e){
 });
 
 /* ---------- सूची बनाउने ---------- */
+function printBtn(kind,id){
+  return '<button class="btn ghost small" type="button" data-print-kind="'+kind+'" data-print-id="'+id+'" aria-label="प्रिन्ट पूर्वावलोकन खोल्नुहोस्">🖨️ प्रिन्ट</button>';
+}
 function adminBtns(kind,id,extra){
-  if(!isAdmin()) return "";
-  return '<div class="actions">'+(extra||"")
-    +'<button class="btn ghost small" type="button" data-act="edit" data-kind="'+kind+'" data-id="'+id+'">सच्याउने</button>'
-    +'<button class="btn danger small" type="button" data-act="del" data-kind="'+kind+'" data-id="'+id+'">हटाउने</button></div>';
+  var html='<div class="actions">'+printBtn(kind,id);
+  if(isAdmin()){
+    html+=(extra||"")
+      +'<button class="btn ghost small" type="button" data-act="edit" data-kind="'+kind+'" data-id="'+id+'">सच्याउने</button>'
+      +'<button class="btn danger small" type="button" data-act="del" data-kind="'+kind+'" data-id="'+id+'">हटाउने</button>';
+  }
+  return html+'</div>';
 }
 function renderRecords(){
   var q=$("recSearch").value.trim().toLowerCase();
@@ -1246,11 +1321,13 @@ function renderApps(){
     return (!stF||a.status===stF)&&(!q||(a.name+" "+a.type+" "+(a.place||"")+" "+a.body+" "+a.phone).toLowerCase().indexOf(q)!==-1);
   });
   $("appList").innerHTML=list.length?list.map(function(a){
-    var admin=isAdmin()?('<div class="actions"><label style="font-weight:700;color:var(--green)">अवस्था '
+    var admin='<div class="actions">'+printBtn("applications",a.id)
+      +(isAdmin()?('<label style="font-weight:700;color:var(--green)">अवस्था '
       +'<select data-status-kind="applications" data-id="'+a.id+'" aria-label="'+esc(a.name)+' को निवेदन अवस्था">'
       +["नयाँ","हेरिएको","सम्पन्न"].map(function(s){ return '<option'+(a.status===s?" selected":"")+'>'+s+'</option>'; }).join("")
       +'</select></label>'
-      +'<button class="btn danger small" type="button" data-act="del" data-kind="applications" data-id="'+a.id+'">हटाउने</button></div>'):"";
+      +'<button class="btn danger small" type="button" data-act="del" data-kind="applications" data-id="'+a.id+'">हटाउने</button>'):"")
+      +'</div>';
     return '<article class="item" id="item-applications-'+a.id+'"><h3>'+esc(a.name)+' '+statusBadge(a.status)+'</h3>'
       +'<div class="meta">'+esc(a.type)+' · '+esc(a.phone)+(a.place?" · "+esc(a.place):"")+' · '+esc(a.createdAt||"")+'</div>'
       +'<p>'+esc(a.body)+'</p>'+admin+'</article>';
@@ -1262,11 +1339,13 @@ function renderComplaints(){
     return (!stF||c.status===stF)&&(!q||((c.name||"")+" "+c.topic+" "+(c.place||"")+" "+c.body+" "+(c.phone||"")).toLowerCase().indexOf(q)!==-1);
   });
   $("cmpList").innerHTML=list.length?list.map(function(c){
-    var admin=isAdmin()?('<div class="actions"><label style="font-weight:700;color:var(--green)">अवस्था '
+    var admin='<div class="actions">'+printBtn("complaints",c.id)
+      +(isAdmin()?('<label style="font-weight:700;color:var(--green)">अवस्था '
       +'<select data-status-kind="complaints" data-id="'+c.id+'" aria-label="गुनासो अवस्था">'
       +["नयाँ","हेरिएको","समाधान भएको"].map(function(s){ return '<option'+(c.status===s?" selected":"")+'>'+s+'</option>'; }).join("")
       +'</select></label>'
-      +'<button class="btn danger small" type="button" data-act="del" data-kind="complaints" data-id="'+c.id+'">हटाउने</button></div>'):"";
+      +'<button class="btn danger small" type="button" data-act="del" data-kind="complaints" data-id="'+c.id+'">हटाउने</button>'):"")
+      +'</div>';
     return '<article class="item" id="item-complaints-'+c.id+'"><h3>'+esc(c.topic)+' '+statusBadge(c.status)+'</h3>'
       +'<div class="meta">'+esc(c.name||"नाम नखुलाइएको")+(c.phone?" · "+esc(c.phone):"")+(c.place?" · "+esc(c.place):"")+' · '+esc(c.createdAt||"")+'</div>'
       +'<p>'+esc(c.body)+'</p>'+admin+'</article>';
@@ -1356,6 +1435,7 @@ function fillCategorySelects(){
 }
 function renderAll(){
   fillCategorySelects();
+  if(typeof renderTemplatePreview==="function") renderTemplatePreview();
   renderDashboard(); renderRecords(); renderNotices(); renderApps(); renderComplaints();
   renderGallery(); renderContact(); renderSettingsForm();
 }
@@ -1741,6 +1821,311 @@ document.querySelectorAll("[data-csv]").forEach(function(b){
   });
 });
 
+/* ---------- निवेदन ढाँचा (१२ सेवा + सामान्य) ---------- */
+/* fields: [key, label, placeholder] वा [key,label,placeholder,"textarea"] */
+var TEMPLATES = [
+{id:"nagrikta-sifaris",name:"नागरिकता सिफारिस",subject:"नागरिकता प्रमाणपत्रका लागि सिफारिस पाऊँ।",
+ fields:[["dob","जन्म मिति (वि.सं.)","जस्तै: २०६०।०५।१५"],["birthplace","जन्मस्थान","जन्म भएको ठाउँ"],["father","बाबुको नाम","बाबुको पूरा नाम"],["mother","आमाको नाम","आमाको पूरा नाम"]],
+ body:["म निवेदक {name}, ठेगाना {address} बस्ने नेपाली नागरिक हुँ। मेरो जन्म मिति {dob} मा {birthplace} मा भएको हो। मेरा बाबुको नाम {father} र आमाको नाम {mother} हो।",
+       "मलाई नेपाली नागरिकताको प्रमाणपत्र बनाउनका लागि वडा कार्यालयको सिफारिस आवश्यक परेकाले आवश्यक कागजात यसै निवेदनसाथ संलग्न गरी सिफारिस पाऊँ भनी यो निवेदन पेश गरेको छु।"],
+ docs:["जन्म दर्ता प्रमाणपत्रको प्रतिलिपि","बाबु / आमाको नागरिकता प्रमाणपत्रको प्रतिलिपि","शैक्षिक प्रमाणपत्रको प्रतिलिपि (भएमा)","बसाइँसराइ प्रमाणपत्र (अन्यत्रबाट बसाइँ सरेर आएको भए)","थप कागजात आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"nagrikta-pratilipi",name:"नागरिकता प्रतिलिपि सिफारिस",subject:"नागरिकता प्रमाणपत्रको प्रतिलिपिका लागि सिफारिस पाऊँ।",
+ fields:[["issued","नागरिकता जारी मिति / जिल्ला","जस्तै: २०७५।०२।१०, कञ्चनपुर"],["reason","प्रतिलिपि चाहिने कारण","जस्तै: हराएको / झुत्रो भएको / विवरण सच्याउनुपर्ने"]],
+ body:["म निवेदक {name}, ठेगाना {address} बस्ने नेपाली नागरिक हुँ। मैले नागरिकता नं. {citizenship} को प्रमाणपत्र मिति / जिल्ला {issued} बाट लिएको थिएँ।",
+       "हाल {reason} कारणले नागरिकता प्रमाणपत्रको प्रतिलिपि बनाउनुपर्ने भएकाले वडा कार्यालयको सिफारिस आवश्यक परेको छ। आवश्यक कागजात संलग्न गरी सिफारिस पाऊँ भनी यो निवेदन पेश गरेको छु।"],
+ docs:["पुरानो नागरिकता प्रमाणपत्रको प्रतिलिपि (भएमा)","हराएको भए प्रहरी प्रतिवेदन / सूचना (आवश्यक भए)","जन्म दर्ता वा शैक्षिक प्रमाणपत्रको प्रतिलिपि (भएमा)","थप कागजात आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"nata",name:"नाता प्रमाणित",subject:"नाता प्रमाणित गरिपाऊँ।",
+ fields:[["relative","नाता प्रमाणित गर्नुपर्ने व्यक्तिको नाम","उक्त व्यक्तिको पूरा नाम"],["relation","निवेदकसँगको नाता","जस्तै: छोरा / छोरी / श्रीमती / बाबु"],["relCitizenship","उक्त व्यक्तिको नागरिकता नं. (भए)","नागरिकता प्रमाणपत्र नम्बर"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। {relative} (नागरिकता नं. {relCitizenship}) मेरो {relation} नाताको व्यक्ति हुनुहुन्छ।",
+       "उक्त नाता प्रमाणित गर्नुपर्ने आवश्यक परेकाले आवश्यक कागजात संलग्न गरी नाता प्रमाणित गरिपाऊँ भनी यो निवेदन पेश गरेको छु।"],
+ docs:["निवेदकको नागरिकता प्रमाणपत्रको प्रतिलिपि","नाता प्रमाणित गर्नुपर्ने व्यक्तिको नागरिकता / जन्म दर्ताको प्रतिलिपि","नाता खुल्ने अन्य कागजात (भएमा)","थप कागजात आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"janma",name:"जन्म दर्ता",subject:"जन्म दर्ता गरिपाऊँ।",
+ fields:[["child","बालक / बालिकाको नाम","बच्चाको पूरा नाम"],["childDob","जन्म मिति (वि.सं.)","जस्तै: २०८३।०८।२०"],["birthPlace","जन्मस्थान","जन्म भएको ठाउँ / अस्पताल"],["father","बाबुको नाम","बाबुको पूरा नाम"],["mother","आमाको नाम","आमाको पूरा नाम"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। बाबु {father} र आमा {mother} बाट मिति {childDob} मा {birthPlace} मा जन्म भएको बालक / बालिका {child} को जन्म दर्ता गर्नुपर्ने भएकाले यो निवेदन पेश गरेको छु।",
+       "आवश्यक कागजात यसैसाथ संलग्न छन्। नियमानुसार जन्म दर्ता गरी प्रमाणपत्र उपलब्ध गराइदिनुहुन अनुरोध गर्दछु।"],
+ docs:["अस्पताल / स्वास्थ्य संस्थाको जन्म प्रमाण (भएमा)","बाबु र आमाको नागरिकता प्रमाणपत्रको प्रतिलिपि","विवाह दर्ता प्रमाणपत्रको प्रतिलिपि (भएमा)","ढिलो दर्ता भए थप प्रक्रिया कार्यालयमा बुझ्नुहोस्"]},
+{id:"mrityu",name:"मृत्यु दर्ता",subject:"मृत्यु दर्ता गरिपाऊँ।",
+ fields:[["deceased","मृतकको नाम","मृतकको पूरा नाम"],["relation","मृतकसँग निवेदकको नाता","जस्तै: छोरा / श्रीमती / बाबु"],["deathDate","मृत्यु मिति (वि.सं.)","जस्तै: २०८३।०८।१५"],["deathPlace","मृत्यु भएको स्थान","ठाउँ / अस्पताल"],["cause","मृत्युको कारण (थाहा भए)","थाहा भए लेख्नुहोस्"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो {relation} नाताका {deceased} को मिति {deathDate} मा {deathPlace} मा मृत्यु भएको हो। मृत्युको कारण {cause} रहेको छ।",
+       "उक्त मृत्युको दर्ता गर्नुपर्ने भएकाले आवश्यक कागजात संलग्न गरी मृत्यु दर्ता प्रमाणपत्र उपलब्ध गराइदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["मृतकको नागरिकता प्रमाणपत्रको प्रतिलिपि (भएमा)","स्वास्थ्य संस्थाको मृत्यु प्रमाण (भएमा)","निवेदकको नागरिकता प्रमाणपत्रको प्रतिलिपि","ढिलो दर्ता भए थप प्रक्रिया कार्यालयमा बुझ्नुहोस्"]},
+{id:"bibaha",name:"विवाह दर्ता",subject:"विवाह दर्ता गरिपाऊँ।",
+ fields:[["spouse","पति / पत्नीको नाम","जीवनसाथीको पूरा नाम"],["spouseCitizenship","पति / पत्नीको नागरिकता नं.","नागरिकता प्रमाणपत्र नम्बर"],["marriageDate","विवाह मिति (वि.सं.)","जस्तै: २०८३।०७।२५"],["marriagePlace","विवाह भएको स्थान","विवाह भएको ठाउँ"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो विवाह {spouse} (नागरिकता नं. {spouseCitizenship}) सँग मिति {marriageDate} मा {marriagePlace} मा भएको हो।",
+       "उक्त विवाहको दर्ता गर्नुपर्ने भएकाले आवश्यक कागजात संलग्न गरी विवाह दर्ता प्रमाणपत्र उपलब्ध गराइदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["पति र पत्नी दुवैको नागरिकता प्रमाणपत्रको प्रतिलिपि","दुवैको फोटो (कार्यालयले मागेमा)","विवाह प्रमाणित हुने कागजात (भएमा)","थप कागजात आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"basai",name:"बसाइँसराइ दर्ता",subject:"बसाइँसराइ दर्ता गरिपाऊँ।",
+ fields:[["fromPlace","पहिलेको ठेगाना","बसाइँ सर्नुअघिको ठेगाना"],["toPlace","हाल बसोबास गरेको टोल / ठेगाना","जस्तै: कालागौडी टोल, वडा नं. १२"],["movedDate","बसाइँ सरेको मिति (वि.सं.)","जस्तै: २०८३।०६।०१"],["members","सँगै बसाइँ सर्ने परिवार सदस्य","नाम र नाता लेख्नुहोस्"]],
+ body:["म निवेदक {name}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। म पहिले {fromPlace} मा बसोबास गर्दै आएकोमा मिति {movedDate} देखि {toPlace} मा बसाइँ सरेर बसोबास गर्दै आएको छु। मसँगै बसाइँ सर्ने परिवार सदस्यहरू: {members}।",
+       "बसाइँसराइ दर्ता गर्नुपर्ने भएकाले आवश्यक कागजात संलग्न गरी दर्ता गरिदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["पहिलेको ठेगानाबाट लिएको बसाइँसराइ प्रमाणपत्र","नागरिकता प्रमाणपत्रको प्रतिलिपि","जग्गाधनी प्रमाणपूर्जा वा बसोबास खुल्ने कागजात (भएमा)","परिवार सदस्यको नागरिकता / जन्म दर्ताको प्रतिलिपि"]},
+{id:"gharbato",name:"घरबाटो प्रमाणित",subject:"घरबाटो प्रमाणित गरिपाऊँ।",
+ fields:[["kitta","जग्गाको कित्ता नं.","जस्तै: कि.नं. १२३"],["area","जग्गाको क्षेत्रफल","जस्तै: ०-५-० (बिघा-कट्ठा-धुर)"],["mapSheet","नक्सा सिट नं. (भए)","नक्साको सिट नम्बर"],["road","घर / बाटोको विवरण","घर रहेको र बाटो छोएको विवरण"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो नाममा रहेको कि.नं. {kitta}, क्षेत्रफल {area}, नक्सा सिट नं. {mapSheet} को जग्गामा घर रहेको छ। घर / बाटोको विवरण: {road}।",
+       "उक्त जग्गाको घरबाटो प्रमाणित गर्नुपर्ने भएकाले आवश्यक कागजात संलग्न गरी प्रमाणित गरिदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["जग्गाधनी प्रमाणपूर्जाको प्रतिलिपि","नागरिकता प्रमाणपत्रको प्रतिलिपि","जग्गाको नक्सा (नक्सा प्रिन्ट)","चालु आ.व.को मालपोत तिरेको रसिदको प्रतिलिपि"]},
+{id:"charkilla",name:"चार किल्ला प्रमाणित",subject:"चार किल्ला प्रमाणित गरिपाऊँ।",
+ fields:[["kitta","जग्गाको कित्ता नं.","जस्तै: कि.नं. १२३"],["area","जग्गाको क्षेत्रफल","जस्तै: ०-५-० (बिघा-कट्ठा-धुर)"],["east","पूर्वतर्फ","पूर्वतर्फ रहेको जग्गा / बाटो / व्यक्ति"],["west","पश्चिमतर्फ","पश्चिमतर्फ रहेको जग्गा / बाटो / व्यक्ति"],["north","उत्तरतर्फ","उत्तरतर्फ रहेको जग्गा / बाटो / व्यक्ति"],["south","दक्षिणतर्फ","दक्षिणतर्फ रहेको जग्गा / बाटो / व्यक्ति"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो नाममा रहेको कि.नं. {kitta}, क्षेत्रफल {area} को जग्गाको चार किल्ला यस प्रकार छ — पूर्वतर्फ {east}, पश्चिमतर्फ {west}, उत्तरतर्फ {north} र दक्षिणतर्फ {south} रहेको छ।",
+       "उक्त जग्गाको चार किल्ला प्रमाणित गर्नुपर्ने भएकाले आवश्यक कागजात संलग्न गरी प्रमाणित गरिदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["जग्गाधनी प्रमाणपूर्जाको प्रतिलिपि","नागरिकता प्रमाणपत्रको प्रतिलिपि","जग्गाको नक्सा (नक्सा प्रिन्ट)","चालु आ.व.को मालपोत तिरेको रसिदको प्रतिलिपि"]},
+{id:"byabasaya",name:"व्यवसाय दर्ता / सिफारिस",subject:"व्यवसाय दर्ता / सिफारिस पाऊँ।",
+ fields:[["businessName","व्यवसायको नाम","पसल / व्यवसायको नाम"],["businessAddress","व्यवसाय रहने ठेगाना","व्यवसाय रहने टोल / ठाउँ"],["businessType","व्यवसायको प्रकार","जस्तै: किराना पसल / होटल / सेवा"],["startDate","व्यवसाय सुरु गर्ने मिति (वि.सं.)","जस्तै: २०८३।०९।०१"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मैले {businessAddress} मा “{businessName}” नामको {businessType} व्यवसाय मिति {startDate} देखि सञ्चालन गर्ने योजना बनाएको छु।",
+       "उक्त व्यवसाय दर्ता / सिफारिसका लागि आवश्यक कागजात संलग्न गरी नियमानुसार दर्ता तथा सिफारिस गरिदिनुहुन यो निवेदन पेश गरेको छु।"],
+ docs:["नागरिकता प्रमाणपत्रको प्रतिलिपि","व्यवसाय रहने घर / जग्गाको प्रमाणपूर्जा वा भाडा सम्झौता","व्यवसायको प्रकारअनुसार चाहिने अन्य कागजात कार्यालयमा बुझ्नुहोस्"]},
+{id:"samajik",name:"सामाजिक सुरक्षा भत्ता",subject:"सामाजिक सुरक्षा भत्ता पाऊँ।",
+ fields:[["benefitType","भत्ताको प्रकार","जस्तै: ज्येष्ठ नागरिक / एकल महिला / अपाङ्गता"],["dob","जन्म मिति / उमेर","जन्म मिति वा उमेर लेख्नुहोस्"],["bank","बैंक खाता नं. (भए)","बैंकको नाम र खाता नम्बर"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो जन्म मिति / उमेर {dob} रहेको छ। म {benefitType} अन्तर्गत सामाजिक सुरक्षा भत्ता पाउन योग्य भएकाले भत्ता उपलब्ध गराइदिनुहुन यो निवेदन पेश गरेको छु। मेरो बैंक खाता विवरण: {bank}।",
+       "आवश्यक कागजात यसैसाथ संलग्न छन्। नियमानुसार नाम दर्ता गरी भत्ता उपलब्ध गराइदिनुहुन अनुरोध गर्दछु।"],
+ docs:["नागरिकता प्रमाणपत्रको प्रतिलिपि","जन्म दर्ता वा उमेर खुल्ने प्रमाण (भएमा)","बैंक खाताको विवरण (भएमा)","अपाङ्गता परिचयपत्र (लागू हुने भएमा)","थप कागजात आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"chhatrabritti",name:"छात्रवृत्ति सिफारिस",subject:"छात्रवृत्ति सिफारिस पाऊँ।",
+ fields:[["student","विद्यार्थीको नाम","विद्यार्थीको पूरा नाम"],["school","विद्यालय / क्याम्पसको नाम","अध्ययनरत संस्थाको नाम"],["classLevel","कक्षा / तह","जस्तै: कक्षा १० / स्नातक पहिलो वर्ष"],["guardian","निवेदकसँग विद्यार्थीको नाता","जस्तै: छोरा / छोरी / स्वयं"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ। मेरो {guardian} नाताका {student} हाल {school} मा {classLevel} मा अध्ययनरत हुनुहुन्छ।",
+       "छात्रवृत्तिका लागि वडा कार्यालयको सिफारिस आवश्यक परेकाले आवश्यक कागजात संलग्न गरी सिफारिस पाऊँ भनी यो निवेदन पेश गरेको छु।"],
+ docs:["विद्यार्थीको जन्म दर्ता / नागरिकताको प्रतिलिपि","विद्यालय / क्याम्पसको प्रमाण वा सिफारिस (भएमा)","हालको लब्धाङ्क पत्रको प्रतिलिपि (भएमा)","आय प्रमाण आवश्यक भए कार्यालयमा बुझ्नुहोस्"]},
+{id:"samanya",name:"सामान्य निवेदन",subject:"{subjectDetail}",
+ fields:[["subjectDetail","विषय","निवेदनको विषय लेख्नुहोस्"],["detail","निवेदनको विस्तृत विवरण","केका लागि निवेदन हो, पूरा विवरण लेख्नुहोस्","textarea"]],
+ body:["म निवेदक {name}, ठेगाना {address}, नागरिकता नं. {citizenship} भएको व्यक्ति हुँ।",
+       "{detail}",
+       "अतः माथि उल्लेखित विषयमा आवश्यक कारबाही तथा सहयोग गरिदिनुहुन विनम्र अनुरोध गर्दछु।"],
+ docs:["नागरिकता प्रमाणपत्रको प्रतिलिपि (भएमा)","विषयसँग सम्बन्धित कागजात (भएमा)"]}
+];
+function currentTemplate(){
+  return TEMPLATES.find(function(t){ return t.id===currentTemplateId; })||TEMPLATES[0];
+}
+function tplValues(){
+  var v={name:$("tplName").value.trim(),phone:$("tplPhone").value.trim(),
+    address:$("tplAddress").value.trim(),citizenship:$("tplCitizenship").value.trim(),
+    date:$("tplDate").value.trim()};
+  document.querySelectorAll("[data-tpl-field]").forEach(function(el){
+    v[el.dataset.tplField]=el.value.trim();
+  });
+  return v;
+}
+function fillTplText(text,v,html){
+  return String(text).replace(/\{(\w+)\}/g,function(m,k){
+    var val=v[k];
+    if(val) return html?esc(val):val;
+    return html?'<span class="blank">....................</span>':"....................";
+  });
+}
+function templatePaperHtml(){
+  var t=currentTemplate(), v=tplValues();
+  var paras=t.body.map(function(b){ return '<p class="para">'+fillTplText(b,v,true)+'</p>'; }).join("");
+  var docs='<div class="p-docs"><h4>संलग्न कागजातहरू:</h4><ol>'
+    +t.docs.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join("")+'</ol></div>';
+  return '<div class="paper">'
+    +'<p class="p-date">मिति: '+(v.date?esc(v.date):'<span class="blank">....................</span>')+'</p>'
+    +'<p style="margin:0">श्री वडा अध्यक्षज्यू,</p>'
+    +'<p style="margin:0">शुक्लाफाँटा नगरपालिका वडा नं. १२ कार्यालय,</p>'
+    +'<p style="margin:0">कालागौडी, कञ्चनपुर।</p>'
+    +'<p class="p-subject">विषय: '+fillTplText(t.subject,v,true)+'</p>'
+    +'<p style="margin:0 0 10px">महोदय,</p>'
+    +paras+docs
+    +'<div class="p-sign"><p><b>निवेदक</b></p>'
+    +'<p>नाम: '+(v.name?esc(v.name):'<span class="blank">....................</span>')+'</p>'
+    +'<p>ठेगाना: '+(v.address?esc(v.address):'<span class="blank">....................</span>')+'</p>'
+    +'<p>मोबाइल: '+(v.phone?esc(v.phone):'<span class="blank">....................</span>')+'</p>'
+    +'<p style="margin-top:34px">दस्तखत: ........................</p>'
+    +'<p>मिति: '+(v.date?esc(v.date):'<span class="blank">....................</span>')+'</p></div>'
+    +'</div>';
+}
+function templatePlainText(){
+  var t=currentTemplate(), v=tplValues();
+  var lines=["मिति: "+(v.date||"...................."),"",
+    "श्री वडा अध्यक्षज्यू,","शुक्लाफाँटा नगरपालिका वडा नं. १२ कार्यालय,","कालागौडी, कञ्चनपुर।","",
+    "विषय: "+fillTplText(t.subject,v,false),"","महोदय,"];
+  t.body.forEach(function(b){ lines.push(fillTplText(b,v,false)); lines.push(""); });
+  lines.push("संलग्न कागजातहरू:");
+  t.docs.forEach(function(d,i){ lines.push(toNp(i+1)+") "+d); });
+  lines.push("","निवेदक","नाम: "+(v.name||"...................."),
+    "ठेगाना: "+(v.address||"...................."),
+    "मोबाइल: "+(v.phone||"...................."),
+    "दस्तखत: ........................",
+    "मिति: "+(v.date||"...................."));
+  return lines.join("\n");
+}
+function renderTemplatePicker(){
+  $("tplGrid").innerHTML=TEMPLATES.map(function(t){
+    return '<button type="button" data-tpl="'+t.id+'" class="'+(t.id===currentTemplateId?"active":"")+'" aria-pressed="'+(t.id===currentTemplateId)+'" aria-label="'+esc(t.name)+' निवेदन ढाँचा छान्नुहोस्">📝 '+esc(t.name)+'</button>';
+  }).join("");
+}
+function renderTemplateFields(){
+  var t=currentTemplate();
+  $("tplFormTitle").textContent=t.name+" — विवरण भर्नुहोस्";
+  $("tplSpecificFields").innerHTML=t.fields.map(function(f){
+    var id="tplF-"+f[0];
+    var input=f[3]==="textarea"
+      ? '<textarea id="'+id+'" data-tpl-field="'+f[0]+'" placeholder="'+esc(f[2]||"")+'"></textarea>'
+      : '<input id="'+id+'" data-tpl-field="'+f[0]+'" placeholder="'+esc(f[2]||"")+'">';
+    return '<div class="field'+(f[3]==="textarea"?" full":"")+'"><label for="'+id+'">'+esc(f[1])+'</label>'+input+'</div>';
+  }).join("");
+}
+function renderTemplatePreview(){
+  if(!$("tplPreview")) return;
+  $("tplPreview").innerHTML=templatePaperHtml();
+}
+function selectTemplate(id,keepValues){
+  var old=keepValues?tplValues():{};
+  currentTemplateId=id;
+  renderTemplatePicker(); renderTemplateFields();
+  if(keepValues){
+    document.querySelectorAll("[data-tpl-field]").forEach(function(el){
+      if(old[el.dataset.tplField]) el.value=old[el.dataset.tplField];
+    });
+  }
+  renderTemplatePreview();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-tpl]");
+  if(b) selectTemplate(b.dataset.tpl,true);
+});
+document.addEventListener("input",function(e){
+  if(e.target.closest&&e.target.closest("#view-templates")) renderTemplatePreview();
+});
+function tplValidate(){
+  var v=tplValues();
+  var ok=setErr("tplName",v.name.length<2);
+  ok=setErr("tplPhone",!validPhone(v.phone))&&ok;
+  if(!ok) toast("निवेदकको नाम र सही मोबाइल नम्बर लेख्नुहोस्।",true);
+  return ok?v:null;
+}
+$("tplPrintBtn").addEventListener("click",function(){
+  var t=currentTemplate();
+  openPrintDoc(t.name+" निवेदन",templatePaperHtml(),"ward12-nibedan-"+t.id);
+});
+$("tplDownloadBtn").addEventListener("click",function(){
+  var t=currentTemplate();
+  downloadPrintFile(t.name+" निवेदन",templatePaperHtml(),"ward12-nibedan-"+t.id);
+  toast("निवेदन फाइल डाउनलोड भयो — खोलेर प्रिन्ट गर्न सकिन्छ।");
+});
+$("tplCopyBtn").addEventListener("click",function(){
+  var text=templatePlainText();
+  function done(){ toast("निवेदनको प्रतिलिपि भयो — जहाँ चाहियो टाँस्न (Paste) सकिन्छ।"); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(); });
+  }else fallbackCopy();
+  function fallbackCopy(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(err){ toast("प्रतिलिपि गर्न सकिएन — डाउनलोड बटन प्रयोग गर्नुहोस्।",true); }
+    ta.remove();
+  }
+});
+$("tplRegisterBtn").addEventListener("click",function(){
+  var v=tplValidate(); if(!v) return;
+  var t=currentTemplate();
+  DB.applications.unshift({id:uid(),name:v.name,phone:v.phone,type:t.name,
+    place:v.address,body:templatePlainText(),status:"नयाँ",createdAt:todayStr()});
+  logActivity("निवेदन ढाँचाबाट निवेदन दर्ता भयो",v.name+" — "+t.name);
+  if(save()){
+    renderAll();
+    showView("applications");
+    toast("निवेदन दर्ता भयो — "+t.name+"। यो यही ब्राउजरमा रहन्छ; कार्यालयमा बुझाउन अध्यक्षलाई फोन गर्नुहोस्: 9865721098");
+  }
+});
+renderTemplatePicker(); renderTemplateFields(); renderTemplatePreview();
+
+/* ---------- प्रिन्ट (सफा A4 पूर्वावलोकन) ---------- */
+function wardPrintHead(title,dateText){
+  return '<div class="p-head"><p class="gov">सुदूरपश्चिम प्रदेश · कञ्चनपुर जिल्ला</p>'
+    +'<h3>शुक्लाफाँटा नगरपालिका वडा नं. १२ कार्यालय</h3>'
+    +'<p>कालागौडी, कञ्चनपुर</p></div>'
+    +'<p class="p-date">मिति: '+esc(dateText||todayStr())+'</p>'
+    +'<p class="p-subject">'+esc(title)+'</p>';
+}
+function printTable(rows){
+  var body=rows.filter(function(r){ return r[1]; }).map(function(r){
+    return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>';
+  }).join("");
+  return body?'<table class="p-table">'+body+'</table>':"";
+}
+function printSign(label,name,extra){
+  return '<div class="p-sign"><p><b>'+esc(label)+'</b></p>'
+    +(name?'<p>नाम: '+esc(name)+'</p>':"")
+    +(extra?'<p>'+esc(extra)+'</p>':"")
+    +'<p style="margin-top:34px">दस्तखत: ........................</p>'
+    +'<p>मिति: ........................</p></div>';
+}
+function printFoot(){
+  return '<p class="p-foot">शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी, कञ्चनपुर · वडा नं. १२ प्रशासनिक प्रणालीबाट तयार गरिएको</p>';
+}
+function itemPrintHtml(kind,it){
+  var inner="";
+  if(kind==="applications"){
+    inner=wardPrintHead("निवेदन — "+(it.type||""),it.createdAt)
+      +printTable([["निवेदकको नाम",it.name],["सम्पर्क नम्बर",it.phone],["सेवा",it.type],
+        ["टोल / स्थान",it.place],["अवस्था",it.status],["दर्ता मिति",it.createdAt]])
+      +'<p class="para" style="text-indent:0">'+esc(it.body||"")+'</p>'
+      +((it.body||"").indexOf("दस्तखत")===-1?printSign("निवेदक",it.name,it.phone?("मोबाइल: "+it.phone):""):"");
+  }else if(kind==="complaints"){
+    inner=wardPrintHead("गुनासो / सुझाव — "+(it.topic||""),it.createdAt)
+      +printTable([["नाम",it.name||"नाम नखुलाइएको"],["सम्पर्क नम्बर",it.phone],["विषय",it.topic],
+        ["टोल / स्थान",it.place],["अवस्था",it.status],["दर्ता मिति",it.createdAt]])
+      +'<p class="para" style="text-indent:0">'+esc(it.body||"")+'</p>'
+      +printSign("गुनासो / सुझाव दिने",it.name||"",it.phone?("मोबाइल: "+it.phone):"");
+  }else if(kind==="notices"){
+    inner=wardPrintHead("सूचना",it.date||it.createdAt)
+      +'<p class="p-subject" style="margin-top:0">'+esc(it.title||"")+'</p>'
+      +printTable([["प्रकार",it.type],["मिति",it.date||it.createdAt],
+        ["प्रकाशन अवस्था",it.published?"प्रकाशित":"अप्रकाशित"]])
+      +'<p class="para">'+esc(it.body||"")+'</p>'
+      +printSign("वडा कार्यालय","","शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी");
+  }else if(kind==="records"){
+    inner=wardPrintHead("वडा अभिलेख विवरण",it.recordDate||it.createdAt)
+      +'<p class="p-subject" style="margin-top:0">'+esc(it.title||"")+'</p>'
+      +printTable([["क्षेत्र",it.cat],["टोल / स्थान",it.place],["संख्या / मात्रा",it.value],
+        ["अवस्था",it.status],["मिति",it.recordDate||it.createdAt],["स्रोत / कैफियत",it.sourceNote||it.source]])
+      +(it.body?'<p class="para" style="text-indent:0">'+esc(it.body)+'</p>':"")
+      +printSign("वडा कार्यालय","","शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी");
+  }
+  return '<div class="paper">'+inner+printFoot()+'</div>';
+}
+function openPrintDoc(title,html,filename){
+  currentPrint={title:title,html:html,filename:filename||"ward12-print"};
+  $("reportBody").innerHTML=html;
+  showView("print");
+}
+function printFileHtml(title,html){
+  return "<!doctype html><html lang='ne'><head><meta charset='utf-8'><title>"+esc(title)+"</title>"
+    +"<style>body{font-family:'Noto Sans Devanagari','Kalimati',sans-serif;line-height:1.9;margin:24px;color:#14261e;font-size:16px}"
+    +".paper{max-width:820px;margin:0 auto}.p-head{text-align:center;border-bottom:2.5px solid #075b3d;padding-bottom:10px;margin-bottom:16px}"
+    +".p-head .gov{font-size:14px;font-weight:700;color:#5d7166;margin:0}.p-head h3{margin:2px 0;font-size:21px;color:#043e2e}.p-head p{margin:0;font-size:14px}"
+    +".p-date{text-align:right;margin:0 0 10px}.p-subject{text-align:center;font-weight:800;text-decoration:underline;margin:16px 0}"
+    +"p.para{text-align:justify;text-indent:2.2em;margin:0 0 12px;white-space:pre-wrap}"
+    +".p-docs h4{margin:0 0 4px}.p-docs ol{margin:0;padding-left:26px}"
+    +".p-sign{margin-left:auto;width:320px;max-width:100%;margin-top:26px}.p-sign p{margin:0 0 6px}"
+    +".p-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.p-table th,.p-table td{border:1px solid #b9cec0;padding:8px 11px;text-align:left;vertical-align:top}"
+    +".p-table th{background:#e8f2eb;width:34%}.p-foot{margin-top:28px;padding-top:10px;border-top:1px solid #c9dcd0;color:#5d7166;font-size:12.5px;text-align:center}"
+    +".blank{color:#8aa294}@page{size:A4;margin:16mm 14mm}@media print{body{margin:0}}</style></head><body>"
+    +html+"</body></html>";
+}
+function downloadPrintFile(title,html,filename){
+  download((filename||"ward12-print")+"-"+todayStr()+".html",printFileHtml(title,html),"text/html;charset=utf-8");
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-print-kind]");
+  if(!b) return;
+  var kind=b.dataset.printKind, id=b.dataset.printId;
+  var it=(DB[kind]||[]).find(function(x){ return x.id===id; });
+  if(!it){ toast("प्रिन्ट गर्ने विवरण भेटिएन।",true); return; }
+  var titles={applications:"निवेदन",complaints:"गुनासो / सुझाव",notices:"सूचना",records:"वडा अभिलेख"};
+  var label=it.title||it.name||it.topic||titles[kind];
+  openPrintDoc(titles[kind]+" — "+label,itemPrintHtml(kind,it),"ward12-"+kind+"-print");
+  logActivity("प्रिन्ट पूर्वावलोकन खुल्यो",titles[kind]+" — "+label); save(true);
+});
+$("printDownloadBtn").addEventListener("click",function(){
+  if(currentPrint){ downloadPrintFile(currentPrint.title,currentPrint.html,currentPrint.filename); }
+  else{ downloadPrintFile("वडा नं. १२ प्रतिवेदन",reportHtml(),"ward12-report"); }
+  toast("प्रिन्ट फाइल डाउनलोड भयो — खोलेर प्रिन्ट गर्न सकिन्छ।");
+});
+$("printBackBtn").addEventListener("click",function(){
+  showView(lastNonPrintView||"dashboard");
+});
+
 /* ---------- प्रतिवेदन ---------- */
 function reportHtml(){
   function table(title,head,rows){
@@ -1751,7 +2136,7 @@ function reportHtml(){
         +"</table>":"<p>विवरण छैन।</p>");
   }
   var s=DB.settings, c=DB.contact;
-  return "<div style='text-align:center'><h2 style='color:#043e2e;margin:0'>"+esc(s.wardName||"शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी")+"</h2>"
+  return "<div class='paper'><div style='text-align:center'><h2 style='color:#043e2e;margin:0'>"+esc(s.wardName||"शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी")+"</h2>"
     +"<p style='margin:4px 0;color:#5d7166'>प्रशासनिक प्रतिवेदन · तयार मिति: "+todayStr()+"</p>"
     +"<p style='margin:4px 0'>"+esc(s.address||c.address||"")+" · क्षेत्रफल: "+esc(s.area||"")+" · जनसङ्ख्या: "+esc(s.population||"")
     +" · कार्यालय कोड: "+esc(s.officeCode||c.code||"")+" · Postal Code: "+esc(s.postal||c.postal||"")+"</p>"
@@ -1760,25 +2145,26 @@ function reportHtml(){
     +table("प्रकाशित सूचना",["शीर्षक","प्रकार","मिति","विवरण"],DB.notices.filter(function(n){return n.published;}).map(function(n){return [n.title,n.type,n.date||n.createdAt,n.body];}))
     +table("निवेदन",["नाम","सम्पर्क","सेवा","विवरण","अवस्था"],DB.applications.map(function(a){return [a.name,a.phone,a.type,a.body,a.status];}))
     +table("गुनासो",["नाम","विषय","स्थान","विवरण","अवस्था"],DB.complaints.map(function(x){return [x.name||"नाम नखुलाइएको",x.topic,x.place,x.body,x.status];}))
-    +"<p style='margin-top:22px;color:#5d7166;font-size:12.5px'>यो प्रतिवेदन वडा नं. १२ प्रशासनिक प्रणाली (वेबसाइट संस्करण) बाट तयार गरिएको हो। विवरण यही ब्राउजरमा सुरक्षित थियो।</p>";
+    +"<div class='p-sign'><p><b>वडा कार्यालय</b></p><p>शुक्लाफाँटा नगरपालिका वडा नं. १२, कालागौडी</p><p style='margin-top:34px'>दस्तखत: ........................</p><p>मिति: ........................</p></div>"
+    +"<p class='p-foot'>यो प्रतिवेदन वडा नं. १२ प्रशासनिक प्रणाली (वेबसाइट संस्करण) बाट तयार गरिएको हो। विवरण यही ब्राउजरमा सुरक्षित थियो।</p></div>";
 }
 $("reportBtn").addEventListener("click",function(){
   if(!isAdmin()) return;
-  $("reportBody").innerHTML=reportHtml();
-  showView("print");
+  openPrintDoc("वडा नं. १२ प्रशासनिक प्रतिवेदन",reportHtml(),"ward12-report");
   logActivity("प्रतिवेदन तयार भयो",""); save(true);
-  toast("प्रतिवेदन तयार भयो। प्रिन्ट बटन थिच्नुहोस्।");
+  toast("प्रतिवेदन तयार भयो। माथिको प्रिन्ट बटन थिच्नुहोस्।");
 });
 $("doPrintBtn").addEventListener("click",function(){
-  if(!$("reportBody").innerHTML) $("reportBody").innerHTML=reportHtml();
-  toast("ब्राउजरको मेनुबाट Print छान्नुहोस् (कम्प्युटरमा Ctrl+P), PDF का लागि “Save as PDF” रोज्नुहोस्।");
+  if(!$("reportBody").innerHTML){
+    if(currentPrint) $("reportBody").innerHTML=currentPrint.html;
+    else if(isAdmin()){ currentPrint={title:"वडा नं. १२ प्रशासनिक प्रतिवेदन",html:reportHtml(),filename:"ward12-report"}; $("reportBody").innerHTML=currentPrint.html; }
+  }
+  window.print();
+  toast("प्रिन्ट पर्दा खुलेन भने ⬇️ डाउनलोड बटनबाट फाइल सेभ गरेर प्रिन्ट गर्नुहोस्।");
 });
 $("reportDownloadBtn").addEventListener("click",function(){
   if(!isAdmin()) return;
-  var html="<!doctype html><html lang='ne'><head><meta charset='utf-8'><title>वडा नं. १२ प्रतिवेदन</title>"
-    +"<style>body{font-family:'Noto Sans Devanagari',sans-serif;line-height:1.6;margin:28px;color:#18352a}</style></head><body>"
-    +reportHtml()+"</body></html>";
-  download("ward12-report-"+todayStr()+".html",html,"text/html;charset=utf-8");
+  downloadPrintFile("वडा नं. १२ प्रतिवेदन",reportHtml(),"ward12-report");
   logActivity("प्रतिवेदन फाइल डाउनलोड भयो",""); save(true);
   toast("प्रतिवेदन फाइल डाउनलोड भयो।");
 });
